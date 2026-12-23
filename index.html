@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Boltyn vs the field</title><meta name="description" content="Interactive Boltyn matchup guide: win rates, sideboard plans, equipment, draw odds and a playable V turn."><meta property="og:title" content="Boltyn vs the field"><meta property="og:description" content="Win rates, sideboard plans, draw odds and a playable V turn."><meta property="og:image" content="https://deco-hubs.github.io/boltyn/thumb.png"><meta property="og:url" content="https://deco-hubs.github.io/boltyn/"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive strategy page for Ser Boltyn in Flesh and Blood. A golden sunburst shows Boltyn's win rate against 20 opposing heroes; pick one to see the cards to bring, the equipment to wear and the plan. Also has a Suraya turn walkthrough, a damage calculator, a draw odds explorer and a Boltyn, Ira or Hala deck chooser. Also called a matchup guide, sideboard guide or meta dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffcb2e,#2a1f86);--sun2:light-dark(#ffb400,#1f1669);--ray:light-dark(#2b2391,#ffd34d);--bad:light-dark(#c4122f,#ff7a70);
+--bg:light-dark(#fff,#15103f);--panel:light-dark(#f4f2ff,#1f1850);--ink:light-dark(#1a1446,#f3f0ff);--soft:light-dark(#565080,#b9b3e0);--line:light-dark(#d9d5f0,#3b3279);
+--disc:light-dark(#fff,#15103f);--blade:light-dark(#fff,#fff);--key:light-dark(#2b2391,#ffd34d);--onkey:light-dark(#fff,#1a1446);
+--b:light-dark(#4a3fd0,#8f86ff);--i:light-dark(#e8590c,#e8702a);--h:light-dark(#00967d,#12a88f);--red:#d3203a;--yel:#f5b800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(16px,calc((100vw - 1240px)/2),4vw)}
+.sun{background:var(--sun)}.pan{background:var(--panel)}
+h1,h2,h3{font-family:Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:25px}
+p{margin:12px 0 0;max-width:66ch}.soft{color:var(--soft)}small,.sm{font-size:15px}
+a{color:inherit}
+button,select{font:700 16px/1.2 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--key);border-color:var(--key);color:var(--onkey)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{overflow-x:auto}nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:18px}nav a{flex:none;padding:10px 0;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:center;padding-block:clamp(20px,3vw,40px)}
+#map{width:100%;aspect-ratio:1;display:block;max-width:720px;margin:auto}
+#map .g{cursor:pointer}#map .g:focus-visible{outline:none}#map .g:focus-visible .hit{stroke:var(--ink);stroke-width:2}
+#map text{font-family:"Alegreya Sans",system-ui,sans-serif;fill:var(--ink)}
+#sword{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.pick{border-top:3px solid var(--ink);margin-top:22px;padding-top:16px}
+.nums{display:flex;gap:26px;margin-top:12px}.nums b{display:block;font:700 40px/1 Grenze,serif}.nums b.lo{color:var(--bad)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:24px}
+.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:12px}
+.card{min-height:112px;border-radius:9px;padding:9px 8px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:15px;line-height:1.1;background:light-dark(#fff,#2b2269);border:2px solid var(--line);transition:transform .35s,opacity .35s;hyphens:auto}
+.card::before{content:"";height:9px;border-radius:5px;background:var(--c)}.card span{flex:1;padding-top:8px}.card em{font-style:normal;font-size:14px;font-weight:500}
+.card.in{border-color:var(--key);transform:translateY(-5px);box-shadow:0 7px 0 var(--sun)}.card.off{opacity:.5}.card.out{border-style:dashed;border-color:var(--bad)}
+.ticks{display:flex;gap:2px;margin-top:10px}.ticks i{flex:1;height:22px;border-radius:2px;background:var(--b)}.ticks i.n{background:var(--yel);height:30px;margin-top:-4px}
+.gear{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center;margin-top:12px}
+.gear dl{margin:0}.gear dt{font-size:15px;color:var(--soft)}.gear dd{margin:0 0 14px;font-weight:700;font-size:19px;line-height:1.15}
+ul.tips{margin:12px 0 0;padding:0;list-style:none}.tips li{padding:11px 0;border-bottom:1px solid var(--line)}
+.bars{margin-top:20px}.dum{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;height:40px}
+.track{position:relative;height:100%;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.track::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed var(--soft)}.t20::after{left:50%}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--s,var(--bg));z-index:1}
+.lk{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--c);opacity:.35}
+.lb{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.chain{display:flex;align-items:stretch;gap:0;margin-top:10px}.lk2{flex:1 1 0;background:var(--sun);color:light-dark(#1a1446,#fff);padding:14px 10px 14px 28px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-left:-10px;font-weight:700;line-height:1.15}.lk2:first-child{margin-left:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:16px}.lk2 small{display:block;font-weight:500;margin-top:4px;line-height:1.2}
+.lane{margin-top:26px}
+#stage{background:var(--sun);border-radius:18px;padding:18px;min-height:330px;display:grid;grid-template-rows:auto 1fr auto;gap:12px}
+.zone{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.zone b{width:100%;font-size:15px;font-weight:700}
+.mc{width:52px;height:72px;border-radius:7px;background:var(--ray);color:light-dark(#fff,#1a1446);font-size:13px;font-weight:700;line-height:1.05;padding:7px 5px;display:flex;align-items:flex-end;animation:pop .45s both}
+.mc.s{background:light-dark(#fff,#fff);color:#1a1446}.mc.p{border-radius:50%;width:56px;height:56px;align-items:center;justify-content:center;background:var(--bad);color:light-dark(#fff,#1a1446)}.mc.x{background:none;border:2px dashed currentColor;color:var(--ink)}
+@keyframes pop{from{transform:translateY(24px) rotate(6deg);opacity:0}}
+.steps{display:flex;gap:6px;margin-top:14px}.steps button{flex:1;padding:8px 4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--key);margin:0;display:block}
+label{font-weight:700;display:block;margin-top:14px}label output{float:right;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(60px,9vw,96px)/.95 Grenze,serif}
+svg.plot{width:100%;height:300px;display:block;margin-top:10px;touch-action:pan-y}svg text{font-family:"Alegreya Sans",system-ui,sans-serif;font-size:14px;fill:var(--soft)}
+.dk{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:12px;font-weight:700;font-size:19px}
+.dk .bar{height:24px;background:var(--c);border-radius:0 4px 4px 0}.dk b{font:700 28px/1 Grenze,serif;text-align:right}
+.barw{position:relative}.barw::after{content:"";position:absolute;left:62.5%;top:-7px;bottom:-7px;border-left:1.5px dashed var(--soft)}
+.fr{display:grid;grid-template-columns:104px 128px minmax(0,1fr);gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}
+.fr{height:52px}.fr .track::after{left:61.54%}.fr .dot{width:12px;height:12px;margin:-6px}.fr .st{display:flex;align-items:center}.fr .st button{width:44px;padding:0;border-width:0;font-size:24px}.fr .st span{flex:1;text-align:center;font-weight:800;font-size:19px}.fr.z{color:var(--soft)}.fr.z .dot{opacity:.35}
+.dot.sq{border-radius:2px}.dot.di{border-radius:1px;transform:rotate(45deg) scale(.88)}
+.key{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px}.key.sq{border-radius:2px}.key.di{border-radius:1px;transform:rotate(45deg) scale(.9)}
+#day{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px}#day div{background:var(--c);color:var(--k);border-radius:9px;padding:10px;font-weight:700;line-height:1.15;animation:pop .4s both}#day small{display:block;font-weight:500}
+.hist{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px}.hist div{flex:1;text-align:center;font-weight:700;font-size:15px}.hist i{display:block;background:var(--c);border-radius:4px 4px 0 0;max-width:44px;margin:2px auto 4px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:7px;font-size:15px;line-height:1.3;max-width:260px;opacity:0}
+.res{position:sticky;top:16px;align-self:start}
+.wrap{position:relative;max-width:720px;margin:auto}.wrap canvas{position:absolute;inset:0;width:100%;height:100%}.wrap svg{position:relative}
+.wrap{--ring:var(--ink);--dsk:var(--sun2)}.wrap.gl{--ring:#fff;--dsk:transparent}.gl .rays{opacity:0}
+#arena{position:relative;overflow:hidden;background:#170f55;color:#fff;border-radius:18px;padding:18px;margin-top:18px}
+#arena .top{display:flex;justify-content:space-between;align-items:end;gap:12px}#life{font:700 76px/.9 Grenze,serif;color:#ffd34d}
+#lbar{height:14px;border-radius:7px;background:#3d3290;margin:12px 0;overflow:hidden}#lbar i{display:block;height:100%;background:#ffcb2e;transition:width .3s}
+#acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px}#acts div{background:#2b2280;border-radius:8px;padding:8px;font-weight:700;line-height:1.1;transition:transform .25s,background .25s}#acts b{display:block;font:700 28px/1 Grenze,serif}#acts .hit{background:#ffcb2e;color:#1a1446;transform:translateY(-5px)}
+.slash{position:absolute;left:-10%;top:50%;width:120%;height:9px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff 30%,#ffcb2e 70%,transparent);transform:rotate(var(--r)) scaleX(0);animation:sl .42s ease-out both}
+@keyframes sl{0%{transform:rotate(var(--r)) scaleX(0);transform-origin:0 50%}45%{transform:rotate(var(--r)) scaleX(1);transform-origin:0 50%;opacity:1}100%{transform:rotate(var(--r)) scaleX(1) scaleY(0);opacity:0}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translate(-7px,3px)}50%{transform:translate(6px,-3px)}75%{transform:translate(-3px,1px)}}
+dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink);width:min(560px,94vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#0b0730cc}dialog img{display:block;width:100%;border-radius:10px;margin:12px 0}
+@media(max-width:860px){.hero,.two,.wide{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:560px){.chain{flex-direction:column;gap:4px}.lk2,.lk2:first-child{clip-path:none;margin:0;padding:11px 14px;border-radius:8px}.fr{grid-template-columns:84px 112px minmax(0,1fr);gap:8px}.dum{grid-template-columns:84px minmax(0,1fr)}.mc{width:46px;height:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="band sun hero">
+ <div>
+  <h1>Four of 20 heroes hold Boltyn under 45%</h1>
+  <p>Each ray is one hero. The longer it is, the more often Boltyn wins. Jarl, Dorinthea, Fang and Huntsman are the hard ones, and the average is <b id="avg"></b>. Tap a ray to point Raydn at it.</p>
+  <div class="pick" aria-live="polite"><h3 id="pn"></h3><div id="pp"></div><div class="nums" id="pv"></div><p class="sm" id="ps"></p>
+  <p><button class="go" id="toplan">See the plan</button></p></div>
+  <nav aria-label="Sections"><a href="#plan">Matchup planner</a><a href="#turn">Turn order</a><a href="#suraya">Suraya turn</a><a href="#chains">Chains</a><a href="#odds">Draw odds</a><a href="#room">Pick a deck</a></nav>
+ </div>
+ <div>
+  <div class="wrap" id="wrap"><canvas id="gl" aria-hidden="true"></canvas><svg id="map" viewBox="-300 -300 600 600" role="group" aria-label="Boltyn win rate against 20 heroes"></svg></div>
+  <div class="row" style="justify-content:center" id="src"></div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="plan">
+ <h2 id="mt"></h2>
+ <div class="row" style="margin-top:16px"><select id="opp" aria-label="Opponent"></select><button id="g1">Going first</button><button id="g2">Going second</button><button id="mk">Make a card to share</button><button id="tx">Copy plan as text</button></div>
+ <p id="untested" class="sm"></p>
+ <div class="two wide"><div>
+  <h3 id="ct"></h3><div class="ticks" id="ticks" role="img"></div>
+  <div class="cards" id="inv"></div><div id="outs"></div></div>
+ <div><h3>Wear</h3><div class="gear"><svg viewBox="0 0 150 230" aria-hidden="true"><g fill="var(--b)"><path d="M75 6c-20 0-29 14-29 32v22l18 12h22l18-12V38c0-18-9-32-29-32z"/><path d="M48 80h54l14 16-9 50H43l-9-50z"/><path d="M29 98l-13 8-6 40 6 26h14l3-26z"/><path d="M121 98l13 8 6 40-6 26h-14l-3-26z"/><path d="M45 152h28l-3 70H42zM77 152h28l3 70H80z"/></g><path d="M54 40h17v6H54zM79 40h17v6H79z" fill="var(--bg)"/><path d="M75 88v46M60 104h30" stroke="var(--yel)" stroke-width="6"/></svg><dl id="wear"></dl></div>
+ <h3>Play</h3><ul class="tips" id="tips"></ul></div></div>
+</section>
+
+<section class="band pan" id="turn"><div class="two" style="margin-top:0"><div>
+ <h2>Winning the die roll is worth most in the mirror</h2><p>Boltyn’s online win rate going first and going second. Dorinthea is the only one where second looks better, on a small sample.</p>
+ <p class="row"><span><i class="key" style="--c:var(--b)"></i>First</span><span><i class="key sq" style="--c:var(--i)"></i>Second</span></p>
+</div>
+ <div class="bars" id="dum" style="--s:var(--panel)"></div></div></section>
+
+<section class="band" id="suraya"><h2>The Suraya turn doubles your hand</h2>
+ <p>Two Blessings of Suraya, one quiet turn, then a V that ends games. Player reports back it, but this plan is untested.</p>
+ <div class="two"><div><div id="stage" aria-live="polite"></div><div class="steps" id="steps"></div></div>
+ <div><h3>What a big V turn is worth</h3>
+  <p class="sm">Damage if nothing is blocked: V, Raydn, and every card you don’t charge or pitch a Duty Bound Blitz. A sum from the card texts, so read it as a ceiling.</p>
+  <label for="hand">Cards available <output id="ho"></output></label><input type="range" id="hand" min="4" max="10" value="8">
+  <label for="chg">Light cards charged to V <output id="co"></output></label><input type="range" id="chg" min="1" max="6" value="2">
+  <div class="row" style="margin-top:8px"><button id="tun" aria-pressed="false">Tunic pays for V</button></div>
+  <div class="row" style="margin-top:14px;gap:16px"><span class="big" id="dmg"></span><span id="dw" style="flex:1"></span></div></div></div>
+ <h3 style="margin-top:36px">Swing it</h3><div class="row" style="margin-top:8px"><button class="go" id="swing">Attack</button><label for="lf" style="flex:1 1 220px;margin:0">Opponent’s life <output id="lo"></output><input type="range" id="lf" min="1" max="40" value="30"></label></div>
+ <div id="arena"><div class="top"><div><div id="life"></div>life left</div><b id="fate" style="font-size:21px;text-align:right" aria-live="polite"></b></div><div id="lbar"><i></i></div><div id="acts"></div></div>
+ <h3 style="margin-top:36px">When to go for it</h3><div class="two" style="margin-top:4px;gap:0 48px" id="when"></div>
+</section>
+
+<section class="band sun" id="chains"><h2>Four orders worth knowing by heart</h2><div id="lanes" style="--sun:var(--disc)"></div>
+ <h3 style="margin-top:44px">What Beacon should fetch</h3><div class="row" id="bq" style="margin-top:14px"></div><p class="big" id="ba" style="font-size:clamp(36px,6vw,64px);max-width:none" aria-live="polite"></p></section>
+
+<section class="band" id="odds"><h2>How often you’ll have it</h2><div class="row" id="pre" style="margin-top:16px"></div>
+ <div class="two wide"><div><svg class="plot" id="curve" role="img" aria-label="Chance by cards seen"></svg></div>
+ <div><span class="big" id="op"></span><p id="ow" style="margin-top:4px"></p><div id="kbox"><label for="k">Copies in the deck <output id="ko"></output></label><input type="range" id="k" min="1" max="30" value="4"></div>
+ <label for="n">Cards seen <output id="no"></output></label><input type="range" id="n" min="4" max="30" value="18"><div class="row" style="margin-top:8px"><button id="d60">60 cards</button><button id="d69">69 cards</button></div></div></div></section>
+
+<section class="band pan" id="room"><h2>Which deck for your room?</h2>
+ <p>Set how many of each hero you expect, and see whether Boltyn, Ira or Hala gains. It opens on one of each.</p>
+ <div class="row" id="rp" style="margin-top:16px"></div>
+ <div class="two wide" style="--s:var(--panel)"><div><div class="row sm"><span><i class="key" style="--c:var(--b)"></i>Boltyn</span><span><i class="key di" style="--c:var(--i)"></i>Ira</span><span><i class="key sq" style="--c:var(--h)"></i>Hala</span><span class="soft">Win rate, 10 to 75%. Dashed line is 50%.</span></div><div id="fld"></div></div>
+ <div class="res"><h3 id="rv"></h3><div id="dks"></div>
+  <h3 style="margin-top:34px">Play out the day</h3><p class="sm">A simulation with random pairings from this room, using each deck’s average win rates and no draws. The number of rounds is a guess.</p>
+  <div class="row" style="margin-top:10px"><select id="who" aria-label="Deck"><option>Boltyn</option><option>Ira</option><option>Hala</option></select><select id="rds" aria-label="Rounds"><option value="5">5 rounds</option><option value="6" selected>6 rounds</option><option value="7">7 rounds</option><option value="8">8 rounds</option></select><button class="go" id="play">Play a day</button></div>
+  <div id="day" aria-live="polite"></div><p class="sm" id="hw"></p><div class="hist" id="hist"></div></div></div></section>
+</main>
+<footer class="band sun" style="padding-block:28px"><p class="sm" style="max-width:90ch;margin:0">By FourGoAgain. Win rates come from <a href="https://fablazing.com/hero/matchups/ser-boltyn-breaker-of-dawn">Fablazing</a> (online, 30 days to 23 December 2026) and <a href="https://fab-results.net">fab-results.net</a> (paper). The combined rate weighs paper more as the sample grows. Ira’s rates blend both for all builds, Hala’s are online only, and Ira against Huntsman is paper only (24 matches). Many games predate the 7 December bans, so Dorinthea may be easier than shown. A fan project, not affiliated with Legend Story Studios.</p></footer>
+<dialog id="dlg" aria-label="Matchup card"><div class="row" style="justify-content:space-between"><h3 id="dh"></h3><button id="dx">Close</button></div><img id="di" alt=""><div class="row"><button class="go" id="ds" hidden>Save image</button><span class="sm" id="dn"></span></div></dialog>
+<div id="tip" role="tooltip"></div>
+<script>{
+const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
+// name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
+const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Command and Conquer','r',1,'cc'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',1,'ce'],['Soul Shield','y',1,'ss']];
+const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,cc:1,st:1,ce:1,ss:1},0,0],trap:[{cc:1,ex:3,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
+const M=[
+['Jarl',[0],29,39,167,'all',[W,S,V,L],['Work out early whether he is aggressive or fatigue. Swap Soulbond for Tunic against fatigue.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Fetch Spirit of Eirina with Beacon. These games are long.'],,60,45],
+['Mortimer',[0],59,46,22,'trap',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33],
+['Fang',[0],41,44,184,'fang',[H,T,V,X],['Race. Fealty tokens win her the long game.','With Suraya or Beacon in the opening hand, build the Suraya turn instead.','Spend equipment early to keep attacking.','Expect Kabuto: 78% of Fang decks play it.'],[47,40],32,27],
+['Dorinthea',[0],30,34,74,'dori',[K,S,V,X],['Stop Dawnblade growing: fully block the first swing.','Save Kabuto for a Steelblade Supremacy turn.','Block with equipment or from arsenal, not from hand.','Play key cards before swinging Raydn.'],[32,37],38,45],
+['Gravy Bones',[0],52,51,102,'race',[H,T,V,N],['Clear small allies with spare attacks and send the rest at Gravy.','One Raydn swing kills any small ally.','Keep important cards out of arsenal.','Save Snapdragon for Fearless Confrontation.'],,57,40],
+['Riptide',[0],71,51,24,'trap',[H,T,V,X],['Race, and lead with Exude to switch his traps off.','Boltyn’s ability counts as a reaction, so it can trigger traps.','Swing your least important attack first to draw a trap out.'],[52,49],45,32,1],
+['Betsy',[0],54,52,35,'trap',[H,T,V,X],['Race before her value takes over.','Exude switches off Staunch Response unless a card of 4 or more power blocks it.','Stop Pile Driver now and then, so you win the Gold.'],[57,45],44,47,1],
+['Vynnset',[0],60,45,40,'race',[H,T,G,X],['Race hard before Runechants build up.','Work towards one big V turn. It usually decides the game.','Use hand and arsenal before passing.'],[52,38],71,48],
+['Aurora',[0],50,46,123,'grace',[H,S,V,X],['Race. She attacks wide but defends poorly.','Go first by default, and test second: Kashy chose it at Wakefield and won.','Charge every turn cycle, so Soulbond prevents 1.'],[48,42],55,40],
+['Boltyn',[0],50,50,0,'grace',[K,S,V,N],['Save Kabuto for their Lumina turn.','Keep a Saving Grace for the biggest Raydn swing.','Block with cards that aren’t attacks.','Snapdragon beats Stonewall Gauntlet.'],[59,41],41,55],
+['Levia',[0],66,61,221,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: her 6-power cards block it easily.'],,48,46],
+['Katsu',[0],69,57,13,'grace',[H,S,V,X],['Stop the first hit of the turn. It fetches his combo card.','If it got through, break the chain on the third hit.'],,63,50],
+['Puffin',[0],67,59,45,'race',[H,T,V,X],['Race. Puffin defends poorly and starts slowly.'],,65,38],
+['Oscilio',[0],56,55,62,'race',[H,T,G,N],['Race. Blocking does little against arcane damage.','Exude can stop instants, and Solforge gives Arcane Barrier 1.'],,48,40],
+['Valda',[0],74,53,19,'valda',[W,T,V,L],['Don’t draw cards during an action phase. It gives Seismic Surge tokens.','Suraya’s Ponder draws in the end phase and is safe.'],,67,36],
+['Zyggy',[0],65,66,20,'zyg',[K,T,V,X],['Use Kabuto on aura attacks. Reality Refractor makes auras weapons, so it stops them.'],,68,47],
+['Rhinar',[0],55,68,31,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,56,48],
+['Kayo',[0],73,64,15,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,61,38],
+['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Same 60 cards as Mortimer.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37],
+['Teklovossen',[0],64,55,34,'race',[H,T,V,X],['Win before four Evos are equipped.'],,30,14]
+].map(a=>({n:a[0],p:a[1],pa:a[2],on:a[3],m:a[4],plan:a[5],wear:a[6],tips:a[7],fs:a[8],ira:a[9],hala:a[10],un:a[11],bl:a[3]+(a[2]-a[3])*a[4]/(a[4]+35)}));
+const SHARE=true,BY='FourGoAgain',who=()=>'';
+const small=h=>h.m&&h.m<25;
+let st={sel:0,src:'bl',go:1,step:0,kind:'tf',deck:60,cnt:null,bq:0};
+const pressed=(id,v)=>$(id).setAttribute('aria-pressed',v);
+const tip=$('tip'),show=(e,t)=>{tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16)+'px'},hide=()=>tip.style.opacity=0;
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');t?show(e,t.dataset.t):hide()});
+document.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-t]');if(t)show(e,t.dataset.t)});
+
+// ---- sunburst
+const TOT=M.reduce((x,h)=>x+h.p.length,0),F=M.filter(h=>h.p.length).sort((a,b)=>a.bl-b.bl),ph=innerWidth<560,r0=ph?56:62,r1=ph?166:206,TOP=75,A=360/TOT,pt=(r,d)=>{const a=(d-90)*Math.PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
+let ang=0;F.forEach(h=>{h.a0=ang;ang+=h.p.length*A;h.mid=(h.a0+ang)/2});
+function drawMap(){
+ const val=h=>h[st.src],s=M[st.sel];
+ $('map').innerHTML=`<circle r="${r1}" fill="var(--dsk)"/><circle r="${r0+(r1-r0)*50/TOP}" fill="none" stroke="var(--ring)" stroke-width="1.5" stroke-dasharray="6 5"/>`+
+ F.map(h=>{const w=val(h),R=r0+(r1-r0)*w/TOP,on=h===s,left=h.mid>180;
+  const rays=h.p.map((_,i)=>{const c=h.a0+(i+.5)*A;return`<path d="M${pt(r0-3,c-A*.46)}L${pt(R,c)}L${pt(r0-3,c+A*.46)}Z" fill="var(${w<45?'--bad':'--ray'})"/>`}).join('');
+  return`<g class="g" tabindex="0" role="button" aria-pressed="${on}" aria-label="${h.n}, ${Math.round(w)}%" data-i="${M.indexOf(h)}" data-t="${h.n}: ${Math.round(w)}%${SHARE?'':` (${h.p.length} player${h.p.length>1?'s':''})`}"><path class="hit" d="M${pt(on?r1+2:20,h.a0+.6)}L${pt(296,h.a0+.6)}A296 296 0 0 1 ${pt(296,h.a0+h.p.length*A-.6)}L${pt(on?r1+2:20,h.a0+h.p.length*A-.6)}A${on?r1+2:20} ${on?r1+2:20} 0 0 0 ${pt(on?r1+2:20,h.a0+.6)}Z" fill="${on?'var(--disc)':'transparent'}" fill-opacity="${on?.55:0}"/><g class="rays">${rays}</g><text transform="rotate(${left?h.mid+90:h.mid-90}) translate(${left?-(r1+8):r1+8} 6)" text-anchor="${left?'end':'start'}" font-size="${ph?24:17}" font-weight="${on?800:500}">${h.n==='Gravy Bones'?'Gravy':h.n} ${Math.round(w)}</text></g>`}).join('')+
+ (s.mid==null?'':`<g id="sword" style="transform:rotate(${s.mid}deg)" pointer-events="none"><path d="M-7 -${r0} L-7 -${r0+(r1-r0)*val(s)/TOP-16} L0 -${r0+(r1-r0)*val(s)/TOP} L7 -${r0+(r1-r0)*val(s)/TOP-16} L7 -${r0}Z" fill="#fff" stroke="#1a1446" stroke-width="2.5"/><path d="M0 -${r0}V-${r0+(r1-r0)*val(s)/TOP-18}" stroke="#1a1446" stroke-width="1.5"/><path d="M-26 -${r0-2}Q0 -${r0+16} 26 -${r0-2}L22 -${r0-10}H-22Z" fill="var(--yel)" stroke="#1a1446" stroke-width="2.5"/></g>`)+
+ `<circle r="${r0-8}" fill="var(--disc)"/><text text-anchor="middle" y="10" style="font:700 44px Grenze,serif">${Math.round(val(s))}%</text><text text-anchor="middle" y="32" font-size="${ph?21:16}">${s.n==='Gravy Bones'?'Gravy':s.n}</text><text x="0" y="${-(r0+(r1-r0)*50/TOP)-5}" text-anchor="middle" font-size="${ph?21:15}" font-weight="800" style="fill:var(--ring)" transform="rotate(${F[0].a0+.1})">50%</text>`;
+}
+$('map').addEventListener('click',e=>{const g=e.target.closest('.g');if(g){pick(+g.dataset.i);link()}});
+$('map').addEventListener('keydown',e=>{const g=e.target.closest('.g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i);$('map').querySelector(`[data-i="${st.sel}"]`)?.focus()}});
+// ---- living light: the same rays, drawn by a shader. The SVG rays stay as the fallback.
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const light=(()=>{const cv=$('gl'),g=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:true});if(!g)return null;
+ const fs=`precision highp float;uniform vec2 S;uniform float T,N,A0,A1;uniform float V[32];
+ float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float val(float k){float v=0.;for(int i=0;i<32;i++)if(abs(float(i)-k)<.5)v=V[i];return v;}
+ void main(){vec2 p=(gl_FragCoord.xy/S-.5)*600.;float r=length(p),deg=mod(degrees(atan(p.x,p.y))+360.,360.),st=360./N,k=floor(deg/st),d=abs(fract(deg/st)-.5);
+ float r0=${r0}.,r1=${r1}.,v=val(k),tip=r0+(r1-r0)*v/${TOP}.,t=(r-r0)/max(tip-r0,1.);
+ float w=.46*(1.-t),aa=1.6*N/360.*57.3/max(r,1.);
+ float core=smoothstep(-aa,aa,w-d)*step(0.,1.-t);
+ float flow=n(vec2(k*7.+d*9.,r*.055-T*1.5))*.6+n(vec2(k*3.+d*22.,r*.13-T*2.6))*.4;
+ vec3 gold=mix(vec3(1.,.70,.10),vec3(1.,.95,.72),clamp(flow*1.25-t*.35,0.,1.)),red=mix(vec3(.86,.12,.2),vec3(1.,.55,.42),clamp(flow*1.1-t*.2,0.,1.));
+ float bad=step(v,44.999);vec3 c=mix(gold,red,bad);
+ vec3 bg=mix(vec3(.17,.11,.46),vec3(.075,.045,.27),smoothstep(r0,r1,r));
+ float halo=exp(-max(d-w,0.)*7.)*exp(-max(t-1.,0.)*6.)*(.22+.25*flow);
+ float sun=exp(-(r-r0)*.035)*(.5+.1*sin(T*1.7));
+ float sel=(deg>=A0&&deg<=A1)?1.:0.;
+ vec3 o=bg+c*halo*(.8+sel*.7)+vec3(1.,.72,.2)*sun*.55;o=mix(o,c*(1.+sel*.15),core);
+ // motes drifting outward
+ vec2 q=vec2(deg*.55,r*.07-T*.55);vec2 i=floor(q),f=fract(q)-.5;float s=h(i);vec2 off=vec2(h(i+3.)-.5,h(i+7.)-.5)*.6;
+ o+=vec3(1.,.9,.6)*step(.86,s)*smoothstep(.13,.0,length((f-off)*vec2(r/70.,1.)))*(.5+.5*sin(T*3.+s*40.))*.9;
+ float e=smoothstep(r1+.8,r1-.8,r);gl_FragColor=vec4(o,e);}`;
+ const mk=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o},pg=g.createProgram();
+ g.attachShader(pg,mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pg,mk(g.FRAGMENT_SHADER,fs));g.linkProgram(pg);
+ if(!g.getProgramParameter(pg,g.LINK_STATUS))return null;g.useProgram(pg);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pg,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+ const U=x=>g.getUniformLocation(pg,x),u={S:U('S'),T:U('T'),N:U('N'),A0:U('A0'),A1:U('A1'),V:U('V')};
+ const goal=()=>F.flatMap(h=>h.p.map(()=>h[st.src]));let cur=goal().map(()=>RM.matches?0:0),on=true,raf=0,last=0;
+ const draw=now=>{raf=0;const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,1.5));if(w&&cv.width!==w)cv.width=cv.height=w;
+  const G=goal(),dt=Math.min(.05,(now-last)/1000||0);last=now;cur=cur.map((c,i)=>RM.matches?G[i]:c+(G[i]-c)*(1-Math.exp(-dt*4.5)));
+  g.viewport(0,0,cv.width,cv.height);g.uniform2f(u.S,cv.width,cv.height);g.uniform1f(u.T,RM.matches?8:now/1000%600);g.uniform1f(u.N,TOT);g.uniform1fv(u.V,new Float32Array(32).map((_,i)=>cur[i]||0));
+  const h=M[st.sel];g.uniform1f(u.A0,h.mid==null?-9:h.a0);g.uniform1f(u.A1,h.mid==null?-9:h.a0+h.p.length*A);g.drawArrays(g.TRIANGLES,0,3);if(on&&!RM.matches)kick()},kick=()=>{raf||=requestAnimationFrame(draw)};
+ cv.addEventListener('webglcontextlost',()=>{$('wrap').classList.remove('gl');on=false});
+ const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()});io.observe(cv);$('wrap').classList.add('gl');return{kick}})();
+const SRC=[['bl','Combined'],['pa','Paper'],['on','Online']];
+$('src').innerHTML=SRC.map(s=>`<button id="s-${s[0]}">${s[1]}</button>`).join('');
+SRC.forEach(s=>$('s-'+s[0]).onclick=()=>{st.src=s[0];pick(st.sel)});
+
+// ---- matchup planner
+$('opp').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n}${SHARE?'':h.p.length?': '+who(h):' (not expected)'}</option>`).join('');
+$('opp').onchange=e=>{pick(+e.target.value);link()};$('g1').onclick=()=>{st.go=1;pick(st.sel)};$('g2').onclick=()=>{st.go=2;pick(st.sel)};
+$('toplan').onclick=()=>$('plan').scrollIntoView();
+function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else add.sg=3}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
+function pick(i){st.sel=i;const h=M[i],q=plan(h);
+ SRC.forEach(s=>pressed('s-'+s[0],s[0]===st.src));pressed('g1',st.go===1);pressed('g2',st.go===2);$('opp').value=i;
+ $('avg').textContent=(F.reduce((x,f)=>x+f[st.src]*f.p.length,0)/TOT).toFixed(0)+'%';
+ $('pn').textContent=h.n;$('pp').textContent=who(h);
+ $('pv').innerHTML=[['pa','paper'],['on','online'],['bl','combined']].map(([k,l])=>`<div><b class="${h[k]<45?'lo':''}">${Math.round(h[k])}%</b>${l}</div>`).join('');
+ $('ps').textContent=small(h)?`Only ${h.m} paper matches, so trust the online number more.`:h.tips[0];
+ $('mt').textContent=`${h.n}: ${q.tot} cards`;
+ $('untested').textContent=(h.un?'Untested plan, borrowed from Mortimer. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
+ const n=q.tot-55+(q.out?1:0);$('ct').textContent=`Bring in ${n} of 14`;
+ $('ticks').innerHTML=Array.from({length:q.tot},(_,j)=>`<i class="${j>=q.tot-n?'n':''}"></i>`).join('');$('ticks').setAttribute('aria-label',`${q.tot-n} core cards and ${n} from inventory`);
+ $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
+ $('outs').innerHTML=q.out?`<h3 style="margin-top:28px">Take out</h3><div class="cards"><div class="card out" style="--c:${q.out==='bolt'?R.y:R.r}"><span>${q.out==='bolt'?'Bolt of Courage':'Beckoning Light'}</span><em>1 copy</em></div></div>`:'';
+ $('wear').innerHTML=['Head','Chest','Arms','Legs'].map((l,j)=>`<dt>${l}</dt><dd>${h.wear[j]}</dd>`).join('');
+ $('tips').innerHTML=h.tips.map(t=>`<li>${t}</li>`).join('');
+ // sword: draw at the old angle, then turn
+ light?.kick();const old=$('sword')?.style.transform;drawMap();const sw=$('sword');if(sw&&old){const to=sw.style.transform;sw.style.transition='none';sw.style.transform=old;sw.getBoundingClientRect();sw.style.transition='';sw.style.transform=to}}
+
+// ---- share card: a PNG with no player names on it
+const slug=h=>'vs-'+h.n.toLowerCase().replace(/ /g,'-');
+const facts=h=>{const q=plan(h);return{q,add:INV.filter(x=>q.add[x[3]]).map(x=>q.add[x[3]]+' '+x[0]),out:q.out==='bolt'?['1 yellow Bolt of Courage']:q.out?['1 Beckoning Light']:[]}};
+async function card(){const h=M[st.sel],{q,add,out}=facts(h);await Promise.all([document.fonts.load('700 90px Grenze'),document.fonts.load('700 30px "Alegreya Sans"'),document.fonts.load('500 30px "Alegreya Sans"')]).catch(()=>{});
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),I='#1a1446',gr=z=>`700 ${z}px Grenze,Georgia,serif`,al=(z,w=500)=>`${w} ${z}px "Alegreya Sans",sans-serif`;
+ const tx=(t,X,Y,f,col=I)=>{x.font=f;x.fillStyle=col;x.fillText(t,X,Y)},wrap=(t,X,Y,W,lh)=>{let l='';for(const w of t.split(' ')){if(x.measureText(l+w).width>W&&l){x.fillText(l,X,Y);Y+=lh;l=''}l+=w+' '}x.fillText(l,X,Y);return Y+lh};
+ x.fillStyle='#ffcb2e';x.fillRect(0,0,1080,1350);
+ // sun, one ray per hero
+ const cx=745,cy=395,a=78,R=315,all=[...M].sort((m,n)=>m.bl-n.bl),sa=360/all.length,at=(r,d)=>[cx+r*Math.sin(d*Math.PI/180),cy-r*Math.cos(d*Math.PI/180)];
+ let g=x.createRadialGradient(cx,cy,a,cx,cy,R);g.addColorStop(0,'#5a3aa8');g.addColorStop(.35,'#2b1f86');g.addColorStop(1,'#170f55');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ all.forEach((m,i)=>{const d=(i+.5)*sa,L=a+(R-a)*m.bl/TOP,me=m===h;x.beginPath();x.moveTo(...at(a-6,d-sa*.44));x.lineTo(...at(L,d));x.lineTo(...at(a-6,d+sa*.44));x.closePath();x.fillStyle=me?'#fff':m.bl<45?'#ee4a55':'#ffcb2e';x.shadowColor=x.fillStyle;x.shadowBlur=me?34:12;x.fill();x.shadowBlur=0});
+ x.strokeStyle='#fff';x.lineWidth=2;x.setLineDash([9,8]);x.beginPath();x.arc(cx,cy,a+(R-a)*50/TOP,0,7);x.stroke();x.setLineDash([]);
+ x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,a-8,0,7);x.fill();x.textAlign='center';tx(Math.round(h.bl)+'%',cx,cy+20,gr(58));x.textAlign='left';
+ tx('Boltyn vs',60,130,gr(64));let z=104;x.font=gr(z);while(x.measureText(h.n).width>400&&z>50)x.font=gr(--z);tx(h.n,56,130+z*.98,gr(z));
+ tx(q.same?`${q.tot} cards`:`Going ${st.go===1?'first':'second'}, ${q.tot} cards`,60,290,al(34,700));
+ [['Paper',h.pa],['Online',h.on]].forEach(([l,v],i)=>{tx(v+'%',60+i*180,440,gr(82),v<45?'#c4122f':I);tx(l,62+i*180,482,al(32))});
+ if(small(h))tx(`Only ${h.m} paper matches`,62,528,al(28));if(h.un)tx('Untested plan',62,small(h)?566:528,al(28,700),'#c4122f');
+ x.fillStyle='#fff';x.beginPath();x.roundRect(40,740,1000,545,26);x.fill();
+ const col=(t,rows,X,Y)=>{tx(t,X,Y,gr(40));rows.forEach((w,i)=>tx(w,X,Y+44+i*36,al(30)))};
+ const many=add.length>6;col('Bring in',many?add.slice(0,5):add,80,802);if(many)col('',add.slice(5),430,802);if(out.length)col('Take out',out,430,802);col('Wear',h.wear.map(w=>w.replace('Fyendal’s Spring ','').replace(' Resolve','').replace('Ironsong ','').replace(' Gauntlet','').replace(' of Unity','')),800,802);
+ x.fillStyle='#d9d5f0';x.fillRect(80,1062,920,2);let Y=1106;for(const t of h.tips){x.font=al(30);x.fillStyle=I;const words=x.measureText(t).width>920?2:1;if(Y+(words-1)*36>1268)break;Y=wrap(t,80,Y,920,36)+9}
+ tx(BY,60,1328,al(27,700));x.textAlign='right';tx('Data to 23 Dec 2026',1020,1328,al(27));return c}
+let saver=null,png=null;window.claude?.use?.('downloads').then(d=>saver=d).catch(()=>{});
+$('mk').onclick=async()=>{const h=M[st.sel],c=await card();png=c;$('di').src=c.toDataURL('image/png');$('di').alt=`Boltyn vs ${h.n}: ${Math.round(h.bl)}% combined win rate, with sideboard plan and equipment`;$('dh').textContent=`Boltyn vs ${h.n}`;$('ds').hidden=!saver;$('dn').textContent=saver?'':'Right-click the image, or press and hold it, to save or copy.';$('dlg').showModal()};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('ds').onclick=()=>png.toBlob(async b=>{try{await saver.save({filename:`boltyn-${slug(M[st.sel])}.png`,data:b});$('dn').textContent='Saved.'}catch{$('dn').textContent='Not saved. Right-click the image, or press and hold it, instead.'}},'image/png');
+$('tx').onclick=async()=>{const h=M[st.sel],{q,add,out}=facts(h),b=$('tx');const t=`Boltyn vs ${h.n}${q.same?'':st.go===1?', going first':', going second'} (${q.tot} cards)\nWin rate: ${h.pa}% paper, ${h.on}% online\nIn: ${add.join(', ')}\n${out.length?'Out: '+out[0]+'\n':''}Wear: ${h.wear.join(', ')}\n${h.tips.map(z=>'- '+z).join('\n')}`;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy plan as text',1600)};
+const fromHash=()=>{const i=M.findIndex(h=>'#'+slug(h)===location.hash);if(i>=0&&i!==st.sel){pick(i)}return i>=0};
+const link=()=>{try{location.replace('#'+slug(M[st.sel]))}catch{}};addEventListener('hashchange',fromHash);
+
+// ---- turn order
+{const x=v=>(v-20)/60*100;$('dum').innerHTML=M.filter(h=>h.fs).sort((a,b)=>(b.fs[0]-b.fs[1])-(a.fs[0]-a.fs[1])).map(h=>{const[a,b]=h.fs,lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="dum" data-t="${h.n}: ${a}% first, ${b}% second"><b>${h.n==='Boltyn'?'Mirror':h.n}</b><div class="track"><i class="lk" style="--c:var(--ink);left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><i class="dot" style="--c:var(--b);left:${x(a)}%"></i><i class="dot sq" style="--c:var(--i);left:${x(b)}%"></i><span class="lb" style="right:${100-x(lo)}%;margin-right:13px">${lo}</span><span class="lb" style="left:${x(hi)}%;margin-left:13px">${hi}</span></div></div>`}).join('')+'<p class="sm soft" style="text-align:center;padding-left:104px">Win %, dashed line is 50</p>'}
+
+// ---- Suraya
+const mc=(t,c='',d=0)=>`<div class="mc ${c}" style="animation-delay:${d*60}ms">${t}</div>`,hand=(n,x=[])=>x.map((t,i)=>mc(t,'s',i)).join('')+Array.from({length:n-x.length},(_,i)=>mc('Card','',i+x.length)).join('');
+const ST=[['Set it up','Put Blessing of Suraya or Beacon of Victory in arsenal, and wait for the second piece.',['Arsenal',mc('Suraya','s')],['Hand',hand(4)]],
+['Play both','The second piece arrives. Play two Surayas together in one turn. Beacon needs a charge and 1 soul to find one.',['Arena',mc('Suraya','s')+mc('Suraya','s',2)],['Arsenal',mc('Empty','x')]],
+['Pass','On your next turn both Blessings move to soul and make 3 Ponder tokens. Pass without spending cards.',['Ponder tokens',mc('Ponder','p')+mc('Ponder','p',2)+mc('Ponder','p',4)],['Hand, all kept',hand(4)]],
+['Cash in','You now hold 8 cards, or 10 with a third Blessing. Play V, charge, and swing.',['Payoff',mc('V','s')+mc('Raydn','s',1)],['Hand',hand(8)]]];
+$('steps').innerHTML=ST.map((s,i)=>`<button id="st${i}">${s[0]}</button>`).join('');
+function stage(i){st.step=i;const s=ST[i];$('stage').innerHTML=`<div><h3>${s[0]}</h3><p style="margin-top:6px">${s[1]}</p></div><div class="zone"><b>${s[2][0]}</b>${s[2][1]}</div><div class="zone"><b>${s[3][0]}</b>${s[3][1]}</div>`;ST.forEach((_,j)=>pressed('st'+j,j===i))}
+ST.forEach((_,i)=>$('st'+i).onclick=()=>stage(i));
+let tunic=false;const BL=[5,5,5,4,4,4];
+const dmg=(h,c,t)=>{const a=h-1-(t?0:1)-c;if(a<0)return null;const k=Math.min(a,6);return{a:k,d:2*(3+c)+BL.slice(0,k).reduce((x,y)=>x+y+c,0)}};
+function calc(){const h=+$('hand').value,mx=h-1-(tunic?0:1);$('chg').max=mx;const c=+$('chg').value,r=dmg(h,c,tunic);$('ho').textContent=h;$('co').textContent=c;$('dmg').textContent=r.d;pressed('tun',tunic);
+ let b=1;for(let i=2;i<=mx;i++)if(dmg(h,i,tunic).d>dmg(h,b,tunic).d)b=i;
+ $('dw').textContent=`V and Raydn for ${3+c} each, plus ${r.a} Blitz${r.a===1?'':'es'}. `+(dmg(h,b,tunic).d===r.d?'No other number of charges does more.':`Charging ${b} would make ${dmg(h,b,tunic).d}.`);run++;arena()}
+let run=0;
+const seq=()=>{const h=+$('hand').value,c=+$('chg').value,q=dmg(h,c,tunic);return[['V',3+c],...BL.slice(0,q.a).map(b=>['Blitz',b+c]),['Raydn',3+c]]};
+function arena(done){const L=+$('lf').value,q=seq(),n=done?q.length:0,left=L-q.slice(0,n).reduce((x,a)=>x+a[1],0);$('lo').textContent=L;$('acts').innerHTML=q.map((a,i)=>`<div class="${i<n?'hit':''}"><b>${a[1]}</b>${a[0]}</div>`).join('');setLife(left,L);fate(done?left:null)}
+const setLife=(v,L)=>{$('life').textContent=Math.max(0,v);$('lbar').firstChild.style.width=Math.max(0,v)/L*100+'%'};
+const fate=v=>$('fate').textContent=v==null?'':v>0?`${v} short`:v===0?'Exactly lethal':`Lethal, ${-v} to spare`;
+$('lf').oninput=()=>{run++;arena()};
+$('swing').onclick=async()=>{const me=++run;if(RM.matches)return arena(true);arena();const L=+$('lf').value,q=seq(),ar=$('arena');let v=L;for(let i=0;i<q.length;i++){await new Promise(f=>setTimeout(f,i?430:150));if(me!==run)return;v-=q[i][1];$('acts').children[i].classList.add('hit');setLife(v,L);const s=document.createElement('div');s.className='slash';s.style.setProperty('--r',(i%2?-1:1)*(14+i*4)+'deg');ar.append(s);setTimeout(()=>s.remove(),450);ar.classList.remove('shake');ar.offsetWidth;ar.classList.add('shake')}fate(v)};
+$('hand').oninput=$('chg').oninput=calc;$('tun').onclick=()=>{tunic=!tunic;calc()};
+$('when').innerHTML=[['Fang','Go for it when the opening hand has Suraya or Beacon. Otherwise race.'],['Dorinthea','Test it. Kabuto doesn’t stop V.'],['Jarl','Only against slow builds. Peaceful Sanctuary stops the Ponders.'],['Gravy Bones','Clear the allies first.'],['Valda, Teklovossen','Possible if they play slowly.'],['Aurora, other fast decks','Only when it lines up early.'],['Mortimer, Huntsman, Riptide','Keep racing. Inertia wipes out the setup.'],['Solforge Gauntlet','Blocking with it during the setup takes 8 cards to 10, if they attack. Test it.']].map(a=>`<p style="border-bottom:1px solid var(--line);padding-bottom:10px"><b>${a[0]}.</b> ${a[1]}</p>`).join('');
+
+// ---- chains
+$('lanes').innerHTML=[['Raydn twice',[['Charge Banneret of Swordsmanship','Makes a Flurry token'],['Swing Raydn','Now at 3 power'],['Swing Raydn again','Flurry pays off']]],
+['The V chain',[['Activate Ironsong Versus','Before V, so the chain holds'],['Play V, charging Light cards','+1 to every attack per card'],['Keep attacking','Don’t play Lumina unless Eirina is out']]],
+['The Exude lock',[['Attack with Exude early','4 power, no reactions or instants'],['They block with equal power','The lock turns off'],['Charge on a later link','+1 can turn the lock back on']]],
+['The hidden blade',[['Attack with Raydn for 0','Looks harmless'],['Beacon, spending all soul','+1 power per soul banished'],['Roaring Beam charges itself','Raydn jumps by 3']]]].map(l=>`<div class="lane"><h3>${l[0]}</h3><div class="chain">${l[1].map(x=>`<div class="lk2">${x[0]}<small>${x[1]}</small></div>`).join('')}</div></div>`).join('');
+const BQ=[['Most turns','Lumina Ascension'],['High soul','Battlefield Beacon'],['Tunic resource ready','V of the Vanguard'],['Aggressive mirror','Command and Conquer'],['Low soul','A Banneret'],['Long game, especially Jarl','Spirit of Eirina']];
+$('bq').innerHTML=BQ.map((b,i)=>`<button id="bq${i}">${b[0]}</button>`).join('');
+const bq=i=>{st.bq=i;$('ba').textContent=BQ[i][1];BQ.forEach((_,j)=>pressed('bq'+j,j===i))};BQ.forEach((_,i)=>$('bq'+i).onclick=()=>bq(i));
+
+// ---- odds
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const one=(D,k,n)=>1-C(D-k,n)/C(D,n);
+// at least one Suraya (3) and at least two of Suraya + Beacon (3)
+const sur=(D,n)=>{let p=0;for(let s=1;s<=3;s++)for(let b=0;b<=3;b++)if(s+b>1)p+=C(3,s)*C(3,b)*C(D-6,n-s-b);return p/C(D,n)};
+const PR=[['tf','Tunic outlet: 3 V, 1 Take Flight',4,18,60],['v','Tunic outlet: 3 V only',3,18,60],['ch','Charger in the opening hand',25,4,60],['j','Charger against Jarl',25,4,69],['su','Both Suraya pieces',0,12,60],['ex','An Exude',3,12,60]];
+$('pre').innerHTML=PR.map(p=>`<button id="o-${p[0]}">${p[1]}</button>`).join('');
+PR.forEach(p=>$('o-'+p[0]).onclick=()=>{st.kind=p[0];if(p[2])$('k').value=p[2];$('n').value=p[3];st.deck=p[4];odds()});
+const pr=n=>st.kind==='su'?sur(st.deck,n):one(st.deck,+$('k').value,n);
+let pts;
+function odds(){const n=+$('n').value,k=+$('k').value,s=$('curve'),w=s.clientWidth||600,h=300,l=44,b=34,x=v=>l+(v-4)/26*(w-l-14),y=v=>12+(1-v)*(h-b-12);
+ PR.forEach(p=>pressed('o-'+p[0],p[0]===st.kind));pressed('d60',st.deck===60);pressed('d69',st.deck===69);$('kbox').hidden=st.kind==='su';
+ $('ko').textContent=k;$('no').textContent=n;$('op').textContent=Math.round(pr(n)*100)+'%';
+ $('ow').textContent=(st.kind==='su'?'to have two Surayas, or Suraya and Beacon,':`to see at least one of ${k===1?'1 copy':k+' copies'}`)+` in ${n} cards.`+(n>=16&&n<=20?' That is about turn 5.':n===4?' That is your opening hand.':'');
+ const xs=Array.from({length:27},(_,i)=>i+4);pts={x,w,l};
+ s.innerHTML=[0,.25,.5,.75,1].map(v=>`<path d="M${l} ${y(v)}H${w-14}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v*100}%</text>`).join('')+[4,10,15,20,25,30].map(v=>`<text x="${x(v)}" y="${h-18}" text-anchor="middle">${v}</text>`).join('')+`<path d="M${x(4)} ${y(0)}L${xs.map(v=>x(v)+' '+y(pr(v))).join('L')}L${x(30)} ${y(0)}Z" fill="var(--b)" opacity=".12"/><path d="M${xs.map(v=>x(v)+' '+y(pr(v))).join('L')}" fill="none" stroke="var(--b)" stroke-width="2.5"/><path d="M${x(n)} ${y(0)}V${y(pr(n))}" stroke="var(--ink)"/><circle cx="${x(n)}" cy="${y(pr(n))}" r="8" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${w-14}" y="${h}" text-anchor="end">Cards seen</text>`}
+$('curve').addEventListener('pointermove',e=>{const r=$('curve').getBoundingClientRect(),v=Math.max(4,Math.min(30,Math.round(4+(e.clientX-r.left-pts.l)/(pts.w-pts.l-14)*26)));show(e,`${v} cards: ${Math.round(pr(v)*100)}%`);e.stopPropagation()});
+$('curve').addEventListener('pointerleave',hide);
+$('n').oninput=odds;$('k').oninput=()=>{st.kind='x';odds()};$('d60').onclick=()=>{st.deck=60;odds()};$('d69').onclick=()=>{st.deck=69;odds()};
+let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{odds();drawMap();light?.kick()})});ro.observe($('curve'));
+
+// ---- room
+const DK=[['Boltyn','bl','--b',''],['Ira','ira','--i','di'],['Hala','hala','--h','sq']],exp=()=>M.map(h=>h.p.length),ix=n=>M.findIndex(h=>h.n===n);
+const mod=o=>()=>{const c=exp();for(const k in o)c[ix(k)]+=o[k];return c};
+const RP=[['One of each',exp],['Lots of Jarl, Mortimer and Gravy',mod({Jarl:4,Mortimer:4,'Gravy Bones':4})],['Lots of Fang and Dorinthea',mod({Fang:5,Dorinthea:5})],['Empty room',()=>M.map(()=>0)]];
+$('rp').innerHTML=RP.map((r,i)=>`<button id="rp${i}">${r[0]}</button>`).join('');RP.forEach((r,i)=>$('rp'+i).onclick=()=>{st.cnt=r[1]();save();room()});
+try{const s=JSON.parse(localStorage.getItem('field-room'));if(Array.isArray(s)&&s.length===M.length)st.cnt=s}catch{}
+const save=()=>{try{localStorage.setItem('field-room',JSON.stringify(st.cnt))}catch{}};
+st.cnt??=exp();
+$('fld').innerHTML=M.map((h,i)=>`<div class="fr" id="f${i}"><b>${h.n}</b><div class="st"><button data-i="${i}" data-d="-1" aria-label="One less ${h.n}">−</button><span id="c${i}"></span><button data-i="${i}" data-d="1" aria-label="One more ${h.n}">+</button></div><div class="track" data-t="${h.n}: Boltyn ${Math.round(h.bl)}%, Ira ${h.ira}%, Hala ${h.hala}%">${DK.map(d=>`<i class="dot ${d[3]}" style="--c:var(${d[2]});left:${(h[d[1]]-10)/65*100}%;top:${[26,50,74][DK.indexOf(d)]}%"></i>`).join('')}</div></div>`).join('');
+$('fld').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;st.cnt[i]=Math.max(0,st.cnt[i]+ +b.dataset.d);save();room()});
+const avg=k=>{const t=st.cnt.reduce((a,b)=>a+b,0);return t?M.reduce((a,h,i)=>a+h[k]*st.cnt[i],0)/t:null};
+function room(){const tot=st.cnt.reduce((a,b)=>a+b,0);st.cnt.forEach((c,i)=>{$('c'+i).textContent=c;$('f'+i).classList.toggle('z',!c)});
+ RP.forEach((r,i)=>pressed('rp'+i,r[1]().join()===st.cnt.join()));
+ const v=DK.map(d=>[d[0],avg(d[1]),d[2]]);$('play').disabled=!tot;$('day').innerHTML='';
+ if(!tot){$('rv').textContent='Add the heroes you saw';$('dks').innerHTML='';$('hist').innerHTML='';$('hw').textContent='';return}
+ const s=[...v].sort((a,b)=>b[1]-a[1]),bo=v[0][1],g=s[0][1]-bo;
+ $('rv').textContent=s[0][0]==='Boltyn'?`Boltyn is the best of the three here`:g<4?`${s[0][0]} is ahead by just ${g.toFixed(1)} points`:`${s[0][0]} is ${g.toFixed(1)} points ahead of Boltyn`;
+ $('dks').innerHTML=v.map(d=>`<div class="dk"><span>${d[0]}</span><div class="barw"><div class="bar" style="--c:var(${d[2]});width:${Math.min(100,d[1]/80*100)}%"></div></div><b>${Math.round(d[1])}%</b></div>`).join('')+`<p class="sm soft">As a rule of thumb, under 4 points isn’t worth leaving the deck you know best.</p>`;hist()}
+function hist(){const d=DK[$('who').selectedIndex],p=avg(d[1])/100,n=+$('rds').value,q=Array.from({length:n+1},(_,w)=>C(n,w)*p**w*(1-p)**(n-w)),mx=Math.max(...q),need=n-2,ok=q.slice(need).reduce((a,b)=>a+b,0);
+ $('hw').innerHTML=`<b>${Math.round(ok*100)}%</b> of days with ${d[0]} end ${need}–2 or better. Chance of each number of wins:`;
+ $('hist').innerHTML=q.map((v,w)=>`<div data-t="${w} wins: ${(v*100).toFixed(1)}%">${Math.round(v*100)}%<i style="--c:var(${w>=need?d[2]:'--line'});height:${v/mx*92}px"></i>${w}</div>`).join('')}
+$('who').onchange=$('rds').onchange=()=>{$('day').innerHTML='';hist()};
+$('play').onclick=()=>{const d=DK[$('who').selectedIndex],bag=st.cnt.flatMap((c,i)=>Array(c).fill(i)),n=+$('rds').value;let w=0,o='';for(let r=0;r<n;r++){const h=M[bag[Math.random()*bag.length|0]],win=Math.random()*100<h[d[1]];w+=win;o+=`<div style="--c:var(${win?'--key':'--bad'});--k:var(--onkey);animation-delay:${r*140}ms">${h.n}<small>${win?'Win':'Loss'}</small></div>`}
+ $('day').innerHTML=o+`<div style="--c:var(--yel);--k:#1a1446;animation-delay:${n*140}ms">Final<small>${w}–${n-w}</small></div>`};
+
+const start=d=>{if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
+window.claude?.hot?.snapshot(()=>st);start({});if(fromHash())$('plan').scrollIntoView();window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
+}</script></body></html>
