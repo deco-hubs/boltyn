@@ -11,7 +11,7 @@
 --disc:light-dark(#fff,#15103f);--blade:light-dark(#fff,#fff);--key:light-dark(#2b2391,#ffd34d);--onkey:light-dark(#fff,#1a1446);
 --b:light-dark(#4a3fd0,#8f86ff);--i:light-dark(#e8590c,#e8702a);--h:light-dark(#00967d,#12a88f);--red:#d3203a;--yel:#f5b800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(32px,5vw,72px) max(16px,calc((100vw - 1240px)/2),4vw)}
 .sun{background:var(--sun)}.pan{background:var(--panel)}
@@ -121,7 +121,7 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
   <h1>Four of 20 heroes hold Boltyn under 45%</h1>
   <p>Each ray is one hero. The longer it is, the more often Boltyn wins. Jarl, Dorinthea, Fang and Huntsman are the hard ones, and the average is <b id="avg"></b>. Tap a ray to point Raydn at it.</p>
   <div class="pick" aria-live="polite"><h3 id="pn"></h3><div id="pp"></div><div class="nums" id="pv"></div><p class="sm" id="ps"></p>
-  <p><button class="go" id="toplan">See the plan</button></p></div>
+  <p><button class="go" id="toplan">See the plan</button> <button id="toarm">Dress Boltyn</button></p></div>
   <nav aria-label="Sections"><a href="#plan">Matchup planner</a><a href="#armory">Dress Boltyn</a><a href="#turn">Turn order</a><a href="#suraya">Suraya turn</a><a href="#chains">Chains</a><a href="#odds">Draw odds</a><a href="#room">Pick a deck</a></nav>
  </div>
  <div>
@@ -281,7 +281,7 @@ SRC.forEach(s=>$('s-'+s[0]).onclick=()=>{st.src=s[0];pick(st.sel)});
 // ---- matchup planner
 $('opp').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n}${SHARE?'':h.p.length?': '+who(h):' (not expected)'}</option>`).join('');
 $('opp').onchange=e=>{pick(+e.target.value);link()};$('g1').onclick=()=>{st.go=1;pick(st.sel)};$('g2').onclick=()=>{st.go=2;pick(st.sel)};
-$('toplan').onclick=()=>$('plan').scrollIntoView();
+$('toplan').onclick=()=>$('plan').scrollIntoView();$('toarm').onclick=()=>$('armory').scrollIntoView();
 function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else add.sg=3}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
 function pick(i){st.sel=i;const h=M[i],q=plan(h);
  SRC.forEach(s=>pressed('s-'+s[0],s[0]===st.src));pressed('g1',st.go===1);pressed('g2',st.go===2);$('opp').value=i;
@@ -487,5 +487,5 @@ $('play').onclick=()=>{const d=DK[$('who').selectedIndex],bag=st.cnt.flatMap((c,
  $('day').innerHTML=o+`<div style="--c:var(--yel);--k:#1a1446;animation-delay:${n*140}ms">Final<small>${w}–${n-w}</small></div>`};
 
 const start=d=>{st.gear??=[...M[st.sel].wear.slice(0,3),null];if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
-window.claude?.hot?.snapshot(()=>st);start({});if(fromHash())$('plan').scrollIntoView({behavior:'instant'});window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
+window.claude?.hot?.snapshot(()=>st);start({});{const land=()=>{const x=fromHash()?$('plan'):location.hash.length>1&&$(location.hash.slice(1));if(x)x.scrollIntoView({behavior:'instant'})};let moved=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{once:true,passive:true});const again=()=>{if(!moved)land()};land();addEventListener('load',()=>setTimeout(again,60));document.fonts?.ready.then(again)}window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
 }</script></body></html>
