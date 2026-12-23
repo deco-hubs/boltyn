@@ -123,6 +123,7 @@ html{scroll-padding-top:82px}
 @media(max-width:860px){.ihero,.oin,#ihow{grid-template-columns:minmax(0,1fr)}#nin{max-width:190px}.fx>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.dl4{grid-template-columns:minmax(0,1fr)}#tabs{gap:5px;padding-inline:10px;overflow-x:auto}#tabs button{padding:8px 9px;flex:none;font-size:15px}}
 .clp{max-width:960px;margin-top:20px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.clp video{display:block;width:100%;height:100%}#clb{display:block;position:relative;width:100%;height:100%;padding:0;border:0;border-radius:0}#clb:focus-visible{outline-offset:-6px}#clb img{display:block;width:100%;height:100%;object-fit:cover}#clb span{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:#ffcb2e;color:#1a1446;font-size:22px;border-radius:12px;padding:12px 24px 12px 16px;transition:transform .2s}#clb:hover span{transform:translate(-50%,-50%) scale(1.06)}#clb svg{width:30px;height:30px}
+#clstrip{display:none}@media(max-width:700px){#clstrip{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 20px;padding:8px;background:#1a1446;color:#fff;border-color:#1a1446;text-align:left}#clstrip img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none}#clstrip b{display:block;font-size:18px}#clstrip small{font-size:14px;font-weight:400}#clstrip svg{width:30px;height:30px;color:#ffcb2e;margin-left:auto;flex:none}#toclip{display:none}.hero #toplan,.hero #todeck,.hero #toarm{margin-bottom:8px}}
 /* armory */
 #armory{background:#170f55;color:#fff;--ink:#fff;--soft:#c4bdf0;--line:#3d3290;--key:#ffcb2e;--onkey:#1a1446;--bad:#ff7a70}
 #armory select{background:#231a70}
@@ -158,7 +159,7 @@ html{scroll-padding-top:82px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div id="tabs"><button id="t1" aria-pressed="true">Overview</button><button id="t2" aria-pressed="false">Matchup notes</button><button id="t3" aria-pressed="false">Decklist</button><button id="t4" aria-pressed="false">Ira</button></div>
-<header class="band sun hero">
+<header class="band sun hero"><button id="clstrip"><img src="video/lensguard.jpg" width="96" height="54" alt=""><span><b>Watch Lensguard</b><small>Animated short, 23 seconds</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z" fill="currentColor"/></svg></button>
  <div>
   <h1>Four of 20 heroes hold Boltyn under 45%</h1>
   <p>Each ray is one hero. The longer it is, the more often Boltyn wins. Jarl, Dorinthea, Fang and Huntsman are the hard ones, and the average is <b id="avg"></b>. Tap a ray to point Raydn at it.</p>
@@ -749,7 +750,7 @@ if(FULL)window.claude?.use?.('sample').then(s=>{ask=s;mode()}).catch(()=>{});
 addEventListener('resize',()=>{if(cur===3)imap()});ipick(0);
 
 // ---- Lensguard: the video loads on click only
-$('clb').onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster='video/lensguard.jpg';v.src='video/lensguard.mp4';v.setAttribute('aria-label','Lensguard, an original animated short');v.onerror=()=>$('cle').textContent='The video didn’t load. Reload the page and try again.';$('clp').replaceChildren(v);v.focus();v.play().catch(()=>{})};$('toclip').onclick=()=>$('clip').scrollIntoView();
+$('clb').onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster='video/lensguard.jpg';v.src='video/lensguard.mp4';v.setAttribute('aria-label','Lensguard, an original animated short');v.onerror=()=>$('cle').textContent='The video didn’t load. Reload the page and try again.';$('clp').replaceChildren(v);v.focus();v.play().catch(()=>{})};$('clstrip').onclick=$('toclip').onclick=()=>$('clip').scrollIntoView();
 // ---- turn order
 {const x=v=>(v-20)/60*100;$('dum').innerHTML=M.filter(h=>h.fs).sort((a,b)=>(b.fs[0]-b.fs[1])-(a.fs[0]-a.fs[1])).map(h=>{const[a,b]=h.fs,lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="dum" data-t="${h.n}: ${a}% first, ${b}% second"><b>${h.n==='Boltyn'?'Mirror':h.n}</b><div class="track"><i class="lk" style="--c:var(--ink);left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><i class="dot" style="--c:var(--b);left:${x(a)}%"></i><i class="dot sq" style="--c:var(--i);left:${x(b)}%"></i><span class="lb" style="right:${100-x(lo)}%;margin-right:13px">${lo}</span><span class="lb" style="left:${x(hi)}%;margin-left:13px">${hi}</span></div></div>`}).join('')+'<p class="sm soft" style="text-align:center;padding-left:104px">Win %, dashed line is 50</p>'}
 
