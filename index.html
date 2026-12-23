@@ -83,6 +83,37 @@ svg.plot{width:100%;height:300px;display:block;margin-top:10px;touch-action:pan-
 dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink);width:min(560px,94vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#0b0730cc}dialog img{display:block;width:100%;border-radius:10px;margin:12px 0}
 @media(max-width:860px){.hero,.two,.wide{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
 @media(max-width:560px){.chain{flex-direction:column;gap:4px}.lk2,.lk2:first-child{clip-path:none;margin:0;padding:11px 14px;border-radius:8px}.fr{grid-template-columns:84px 112px minmax(0,1fr);gap:8px}.dum{grid-template-columns:84px minmax(0,1fr)}.mc{width:46px;height:64px}}
+/* armory */
+#armory{background:#170f55;color:#fff;--ink:#fff;--soft:#c4bdf0;--line:#3d3290;--key:#ffcb2e;--onkey:#1a1446;--bad:#ff7a70}
+#armory select{background:#231a70}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);margin-top:22px;align-items:start}
+.hall{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 46% 58%,#4a35b8,#2a1f86 45%,#1d1467);padding:16px 14px 0;outline:3px dashed transparent;outline-offset:-10px;transition:outline-color .15s}
+.hall.aim{outline-color:#ffcb2e}
+.hall::before{content:"";position:absolute;left:46%;top:62%;width:1100px;height:1100px;margin:-550px;background:repeating-conic-gradient(#ffcb2e 0 7deg,transparent 7deg 20deg);mask:radial-gradient(circle,#000,transparent 62%);-webkit-mask:radial-gradient(circle,#000,transparent 62%);opacity:.07;transition:opacity .5s;animation:turn 60s linear infinite}
+.hall.ready::before{opacity:.6;animation-duration:22s}@keyframes turn{to{transform:rotate(1turn)}}
+#say{position:relative;z-index:2;background:#fff;color:#1a1446;border-radius:16px;padding:14px 18px;font:700 clamp(21px,2.5vw,29px)/1.08 Grenze,serif;min-height:92px;display:flex;align-items:center;text-wrap:balance}
+#say::after{content:"";position:absolute;left:43%;bottom:-16px;border:9px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.hall.ready #say{background:#ffcb2e;font-size:clamp(27px,3.7vw,42px);animation:slam .4s cubic-bezier(.2,1.6,.4,1)}.hall.ready #say::after{border-top-color:#ffcb2e;border-left-color:#ffcb2e}
+@keyframes slam{from{transform:scale(1.5) rotate(-3deg);opacity:0}}
+#kn{overflow:visible;margin-top:6px;position:relative;z-index:1;display:block;width:100%;height:clamp(330px,42vw,470px);touch-action:pan-y}
+#kn .bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+#kn .lid{animation:blink 4.6s infinite;transform-origin:150px 98px;transform:scaleY(0)}@keyframes blink{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+#kn .ra{transform-origin:206px 164px;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}.ready #kn .ra{transform:rotate(-138deg)}
+#kn .no{animation:no .5s}@keyframes no{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#kn .new{animation:don .5s cubic-bezier(.2,1.7,.4,1);transform-box:fill-box;transform-origin:center}@keyframes don{from{transform:translateY(-34px) scale(1.45);opacity:0}}
+#kn .gl{animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{opacity:.45}}
+#kn .off{cursor:pointer}
+.spk{position:absolute;z-index:3;width:9px;height:9px;background:#ffe27a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;animation:spk .8s ease-out both}@keyframes spk{from{transform:scale(.4)}to{transform:translate(var(--x),var(--y)) scale(2.4) rotate(120deg);opacity:0}}
+.rack h3{font-size:20px;margin:16px 0 8px}.rack h3:first-child{margin-top:0}.rack .rw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:7px 9px;min-height:68px;border:2px solid #4a3dab;border-radius:12px;background:#231a70;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-size:16px;line-height:1.1}
+.it svg{width:54px;height:54px;pointer-events:none}.it[aria-pressed=true]{background:#ffcb2e;border-color:#ffcb2e;color:#1a1446}
+.ghost{position:fixed;z-index:20;pointer-events:none;width:120px;height:120px;margin:-60px;filter:drop-shadow(0 10px 12px #0008);transform:rotate(-6deg)}
+#vd{margin-top:22px;border-top:3px solid #ffcb2e;padding-top:16px}#vd h3{font-size:clamp(28px,3vw,36px)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.tags span{background:#3d3290;border-radius:20px;padding:5px 13px;font-size:15px;font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;font-size:15px;line-height:1.2}.stat b{display:block;font:700 36px/1 Grenze,serif;color:#ffcb2e}
+.gear svg{width:100%}#try+h3,#try~h3{margin-top:26px}
+@media(max-width:860px){.arm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.it{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;font-size:14px;padding:6px 4px;gap:3px}.it svg{width:46px;height:46px}.gear{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="band sun hero">
@@ -91,7 +122,7 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
   <p>Each ray is one hero. The longer it is, the more often Boltyn wins. Jarl, Dorinthea, Fang and Huntsman are the hard ones, and the average is <b id="avg"></b>. Tap a ray to point Raydn at it.</p>
   <div class="pick" aria-live="polite"><h3 id="pn"></h3><div id="pp"></div><div class="nums" id="pv"></div><p class="sm" id="ps"></p>
   <p><button class="go" id="toplan">See the plan</button></p></div>
-  <nav aria-label="Sections"><a href="#plan">Matchup planner</a><a href="#turn">Turn order</a><a href="#suraya">Suraya turn</a><a href="#chains">Chains</a><a href="#odds">Draw odds</a><a href="#room">Pick a deck</a></nav>
+  <nav aria-label="Sections"><a href="#plan">Matchup planner</a><a href="#armory">Dress Boltyn</a><a href="#turn">Turn order</a><a href="#suraya">Suraya turn</a><a href="#chains">Chains</a><a href="#odds">Draw odds</a><a href="#room">Pick a deck</a></nav>
  </div>
  <div>
   <div class="wrap" id="wrap"><canvas id="gl" aria-hidden="true"></canvas><svg id="map" viewBox="-300 -300 600 600" role="group" aria-label="Boltyn win rate against 20 heroes"></svg></div>
@@ -107,9 +138,15 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
  <div class="two wide"><div>
   <h3 id="ct"></h3><div class="ticks" id="ticks" role="img"></div>
   <div class="cards" id="inv"></div><div id="outs"></div></div>
- <div><h3>Wear</h3><div class="gear"><svg viewBox="0 0 150 230" aria-hidden="true"><g fill="var(--b)"><path d="M75 6c-20 0-29 14-29 32v22l18 12h22l18-12V38c0-18-9-32-29-32z"/><path d="M48 80h54l14 16-9 50H43l-9-50z"/><path d="M29 98l-13 8-6 40 6 26h14l3-26z"/><path d="M121 98l13 8 6 40-6 26h-14l-3-26z"/><path d="M45 152h28l-3 70H42zM77 152h28l3 70H80z"/></g><path d="M54 40h17v6H54zM79 40h17v6H79z" fill="var(--bg)"/><path d="M75 88v46M60 104h30" stroke="var(--yel)" stroke-width="6"/></svg><dl id="wear"></dl></div>
+ <div><h3>Wear</h3><div class="gear"><svg id="mini" viewBox="55 0 195 412" aria-hidden="true"></svg><dl id="wear"></dl></div><button id="try" style="margin-top:14px">Try this on Boltyn</button>
  <h3>Play</h3><ul class="tips" id="tips"></ul></div></div>
 </section>
+
+<section class="band" id="armory"><h2>Dress Boltyn for the fight</h2>
+ <p>Drag a piece onto him, or tap it. Tap a piece he’s wearing to take it off.</p>
+ <div class="row" style="margin-top:14px"><select id="foe" aria-label="Opponent to dress for"></select><button class="go" id="dress">Dress him for this</button><button id="mix">Surprise me</button><button id="strip">Take it all off</button><button id="shout" aria-pressed="false" hidden>Voice</button></div>
+ <div class="arm"><div class="hall" id="hall"><div id="say" aria-live="polite"></div><svg id="kn" viewBox="-30 -24 400 436" role="img" aria-label="Boltyn wearing the chosen equipment"></svg></div>
+ <div><div class="rack" id="rack"></div><div id="vd"></div></div></div></section>
 
 <section class="band pan" id="turn"><div class="two" style="margin-top:0"><div>
  <h2>Winning the die roll is worth most in the mirror</h2><p>Boltyn’s online win rate going first and going second. Dorinthea is the only one where second looks better, on a small sample.</p>
@@ -181,7 +218,7 @@ const M=[
 ].map(a=>({n:a[0],p:a[1],pa:a[2],on:a[3],m:a[4],plan:a[5],wear:a[6],tips:a[7],fs:a[8],ira:a[9],hala:a[10],un:a[11],bl:a[3]+(a[2]-a[3])*a[4]/(a[4]+35)}));
 const SHARE=true,BY='FourGoAgain',who=()=>'';
 const small=h=>h.m&&h.m<25;
-let st={sel:0,src:'bl',go:1,step:0,kind:'tf',deck:60,cnt:null,bq:0};
+let st={sel:0,src:'bl',go:1,step:0,kind:'tf',deck:60,cnt:null,bq:0,gear:null};
 const pressed=(id,v)=>$(id).setAttribute('aria-pressed',v);
 const tip=$('tip'),show=(e,t)=>{tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16)+'px'},hide=()=>tip.style.opacity=0;
 document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');t?show(e,t.dataset.t):hide()});
@@ -259,7 +296,7 @@ function pick(i){st.sel=i;const h=M[i],q=plan(h);
  $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
  $('outs').innerHTML=q.out?`<h3 style="margin-top:28px">Take out</h3><div class="cards"><div class="card out" style="--c:${q.out==='bolt'?R.y:R.r}"><span>${q.out==='bolt'?'Bolt of Courage':'Beckoning Light'}</span><em>1 copy</em></div></div>`:'';
  $('wear').innerHTML=['Head','Chest','Arms','Legs'].map((l,j)=>`<dt>${l}</dt><dd>${h.wear[j]}</dd>`).join('');
- $('tips').innerHTML=h.tips.map(t=>`<li>${t}</li>`).join('');
+ $('mini').innerHTML=knight(h.wear);gear();$('tips').innerHTML=h.tips.map(t=>`<li>${t}</li>`).join('');
  // sword: draw at the old angle, then turn
  light?.kick();const old=$('sword')?.style.transform;drawMap();const sw=$('sword');if(sw&&old){const to=sw.style.transform;sw.style.transition='none';sw.style.transform=old;sw.getBoundingClientRect();sw.style.transition='';sw.style.transform=to}}
 
@@ -292,6 +329,80 @@ $('ds').onclick=()=>png.toBlob(async b=>{try{await saver.save({filename:`boltyn-
 $('tx').onclick=async()=>{const h=M[st.sel],{q,add,out}=facts(h),b=$('tx');const t=`Boltyn vs ${h.n}${q.same?'':st.go===1?', going first':', going second'} (${q.tot} cards)\nWin rate: ${h.pa}% paper, ${h.on}% online\nIn: ${add.join(', ')}\n${out.length?'Out: '+out[0]+'\n':''}Wear: ${h.wear.join(', ')}\n${h.tips.map(z=>'- '+z).join('\n')}`;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy plan as text',1600)};
 const fromHash=()=>{const i=M.findIndex(h=>'#'+slug(h)===location.hash);if(i>=0&&i!==st.sel){pick(i)}return i>=0};
 const link=()=>{try{location.replace('#'+slug(M[st.sel]))}catch{}};addEventListener('hashchange',fromHash);
+
+// ---- armory: a drawn Boltyn, ten pieces, and what each setup is for
+const SLOT=['Head','Chest','Arms','Legs'],D='#14103d';
+const mir=x=>`<g transform="translate(300 0) scale(-1 1)">${x}</g>`,both=x=>x+mir(x),o=(d,f,w=3)=>`<path d="${d}" fill="${f}" stroke="${D}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,ln=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ART={
+[H]:{b:`<g class="gl"><ellipse cx="150" cy="38" rx="44" ry="12" fill="none" stroke="#fff3b8" stroke-width="13" opacity=".45"/><ellipse cx="150" cy="38" rx="44" ry="12" fill="none" stroke="#ffcb2e" stroke-width="6"/></g>`,
+ f:both(o('M114 84C92 78 80 60 82 40C94 48 106 52 116 66Z','#fff')+ln('M92 56Q104 62 114 76','#c9cde8',2.5))+o('M109 96C106 62 126 50 150 50C174 50 194 62 191 96L180 92L176 80H124L120 92Z','#e9ecfa')+o('M144 50H156L159 86L150 96L141 86Z','#ffcb2e')},
+[K]:{b:'',f:both(o('M126 58C112 46 104 28 108 6C122 18 134 32 140 52Z','#ffcb2e'))+o('M106 88C106 58 126 46 150 46C174 46 194 58 194 88L214 112L186 104L180 86H120L114 104L86 112Z','#b81d34')+ln('M96 104L116 88M204 104L184 88M150 48V72M128 54L134 74M172 54L166 74','#5f0d1d')+o('M120 78H180V88H120Z','#2c2547')+`<circle cx="150" cy="66" r="9" fill="#ffcb2e" stroke="${D}" stroke-width="3"/>`},
+[W]:{b:'',f:o('M112 78Q150 66 188 78L189 92Q150 80 111 92Z','#ffcb2e')+o('M150 60L161 76L150 94L139 76Z','#ff5a4d')+ln('M147 70L152 66','#fff',2.5)+o('M188 80L210 74L204 86L214 96L189 91Z','#e0a512')},
+[T]:{b:'',f:o('M99 150Q150 138 201 150L191 214L198 290H102L109 214Z','#2f9e8f')+o('M134 144H166L156 178H144Z','#f6ecd2')+ln('M150 180V286','#1b6b60')+o('M104 224H196V240H104Z','#7a4a24')+o('M141 220H159V244H141Z','#ffcb2e')+[126,150,174].map(x=>`<circle class="gl" cx="${x}" cy="203" r="7.5" fill="#ffe27a" stroke="${D}" stroke-width="2.5"/>`).join('')},
+[S]:{b:'',f:both(o('M108 146C88 142 76 152 78 176L104 178Z','#dfe3f5'))+o('M103 150Q150 136 197 150L190 222L176 262H124L110 222Z','#eef0fb')+ln('M150 146V166M150 216V260M112 222Q150 236 188 222','#8b90b8')+`<circle class="gl" cx="150" cy="190" r="27" fill="#ffcb2e" opacity=".4"/>`+o('M150 212C122 194 128 170 142 172C147 173 150 178 150 180C150 178 153 173 158 172C172 170 178 194 150 212Z','#ffcb2e')},
+[V]:{b:'',f:o('M66 206L92 210L88 254L62 248Z','#8d95ba')+o('M62 206L96 211L95 222L60 216Z','#d3203a')+ln('M70 226L88 229M68 238L86 241','#4a5078')+o('M61 248L89 254Q88 276 72 274Q58 272 61 248Z','#aeb5d4')},
+[G]:{b:'',f:`<circle class="gl" cx="77" cy="238" r="34" fill="#ffcb2e" opacity=".4"/>`+o('M64 204L95 209L89 254L61 248Z','#ffb400')+[0,60,120,180,240,300].map(a=>`<path d="M77 215L80 223H74Z" fill="#fff" transform="rotate(${a} 77 230)"/>`).join('')+`<circle cx="77" cy="230" r="6.5" fill="#fff" stroke="${D}" stroke-width="2.5"/>`+o('M60 248L89 254Q88 277 72 275Q57 272 60 248Z','#ffcb2e')},
+[X]:{b:'',f:both(o('M116 312L88 294Q92 312 98 320L82 316Q90 334 114 342Z','#fff')+ln('M96 306L112 320M94 324L112 332','#c9cde8',2.5)+o('M113 306H145L144 372H114Z','#eef0fb')+o('M111 302H147V315H111Z','#ffcb2e')+o('M114 370H144Q148 392 143 396H100Q100 380 114 370Z','#ffcb2e'))},
+[L]:{b:'',f:both(o('M114 296H144V374H114Z','#cfc6b6')+ln('M122 304V368M129 304V368M136 304V368','#8f8676',2.5)+o('M109 286H149V300H109Z','#e9e2d3')+o('M107 370H149V384H107Z','#e9e2d3')+o('M102 382H149V398H102Z','#cfc6b6'))},
+[N]:{b:'',f:both(o('M113 308H145L144 374H114Z','#3f9d3a')+ln('M114 324Q121 333 129 324Q137 333 144 324M114 341Q121 350 129 341Q137 350 144 341M114 358Q121 367 129 358Q137 367 144 358','#1c5a22')+o('M110 300L118 310L129 298L140 310L148 300L146 319H112Z','#ff6fa3')+o('M114 372H144Q148 392 143 397H96L104 390L94 386Q104 376 114 372Z','#2f7d2f'))}};
+const FACE=o('M112 98C110 66 128 54 150 54C172 54 190 66 188 98C187 124 170 140 150 140C130 140 113 124 112 98Z','#f1c49b')+
+ `<g class="hair">${o('M108 100C100 62 126 44 152 46C178 46 198 64 192 100L184 84L172 78L160 84L146 76L130 84L118 82Z','#8a5527')}</g>`+
+ `<ellipse cx="135" cy="101" rx="5" ry="7" fill="${D}"/><ellipse cx="165" cy="101" rx="5" ry="7" fill="${D}"/><circle cx="137" cy="98" r="1.8" fill="#fff"/><circle cx="167" cy="98" r="1.8" fill="#fff"/><path class="lid" d="M127 92H143V110H127ZM157 92H173V110H157Z" fill="#f1c49b"/>`;
+const mouth=m=>m==='yell'?`<path d="M136 117Q150 113 164 117Q162 135 150 135Q138 135 136 117Z" fill="#7d1524" stroke="${D}" stroke-width="3"/><path d="M140 118Q150 115 160 118V122H140Z" fill="#fff"/>`+ln('M124 90L142 94M176 90L158 94',D,4.5):m==='sad'?ln('M141 125Q150 118 159 125',D)+ln('M126 92L141 88M174 92L159 88',D,4):ln('M141 121Q150 127 159 121',D)+ln('M127 89H142M158 89H173',D,4);
+const SWORD=o('M213 268H239V276H213Z','#ffcb2e')+o('M222 246H230V270H222Z','#6b3d1e')+`<path class="gl" d="M214 276H238L234 372L226 390L218 372Z" fill="#ffe27a" opacity=".5"/>`+o('M219 276H233V366L226 384L219 366Z','#fff')+ln('M226 280V364','#b9c0e4',2.5);
+function knight(w,m='calm',fresh=-1){const g=(i,k)=>w[i]&&ART[w[i]][k]?`<g class="off ${i===fresh?'new':''}" data-s="${i}">${ART[w[i]][k]}</g>`:'';
+ const arm=o('M97 152C82 154 78 170 76 190L66 250H88L104 186Z','#6a5bd0')+`<ellipse cx="76" cy="260" rx="12" ry="13" fill="#f1c49b" stroke="${D}" stroke-width="3"/>`;
+ return`<ellipse cx="150" cy="399" rx="92" ry="11" fill="#0b0730" opacity=".55"/><g class="${m==='sad'?'no':''}"><g class="bob">${g(0,'b')}`+
+ both(o('M112 250H149L145 372H114Z','#3b3192')+o('M114 370H144Q148 390 143 396H102Q102 380 114 370Z','#5a3a22'))+g(3,'f')+
+ o('M103 150Q150 138 197 150L188 226L192 266H108L112 226Z','#5a4bc4')+o('M138 144H162L150 164Z','#f1c49b')+g(1,'f')+
+ arm+g(2,'f')+`<g class="ra">${mir(arm)}${SWORD}${g(2,'f')?mir(ART[w[2]].f):''}</g>`+
+ `<g>${FACE}${mouth(m)}</g>${g(0,'f')}</g></g>`}
+const CROP=[`72 0 156 150`,`72 134 156 164`,`46 194 62 90`,`78 284 144 120`];
+const ITEMS=[[H,0,'Extra cards',2,1,'Halo’s Grace blocks 2, and charging a yellow card with it draws one.'],[K,0,'Stops weapon turns',2,0,'After Kabuto blocks, they can’t attack with weapons that turn.'],[W,0,'Lasts more than one block',2,0,'Warband has Temper, so one block doesn’t destroy it.'],
+[T,1,'Longer games',1,0,'Tunic pays off in games of about six turns or more, on V or Take Flight.'],[S,1,'Short races',2,1,'Soulbond prevents 1 damage each turn you’ve charged.'],
+[V,2,'Courage on hit',2,0,'Versus blocks 2, then 1, and can make a Courage token.'],[G,2,'Arcane protection',1,0,'Solforge has Arcane Barrier 1, and goes to soul after blocking.'],
+[X,3,'Quicken on defence',2,1,'Charging a yellow card with Warpath makes a Quicken token.'],[L,3,'Beats Frostbite',1,0,'Pillar blocks twice, so the slot stays filled.'],[N,3,'Surprise go again',0,0,'Snapdragon gives a cheap attack action go again, whatever its power.']];
+const it=n=>ITEMS.find(x=>x[0]===n);
+$('rack').innerHTML=SLOT.map((s,i)=>`<h3>${s}</h3><div class="rw">${ITEMS.filter(x=>x[1]===i).map(x=>`<button class="it" data-n="${x[0]}" data-t="${x[5]}"><svg viewBox="${CROP[i]}" aria-hidden="true">${ART[x[0]].b+ART[x[0]].f}</svg><span>${x[0].replace('Fyendal’s Spring ','').replace(' Resolve','').replace('Ironsong ','').replace(' Gauntlet','').replace(' of Unity','')}</span></button>`).join('')}</div>`).join('');
+// why the plan wears a piece against a hero, where the guide gives a reason
+const WHY={'Gravy Bones':{[N]:'it gets past Fearless Confrontation'},Boltyn:{[N]:'it beats Stonewall Gauntlet',[K]:'it cancels the Lumina turn',[S]:'this is a race'},Oscilio:{[N]:'it gets past Stonewall Gauntlet',[G]:'his damage is arcane'},Vynnset:{[G]:'it pays against Runechants'},Dorinthea:{[K]:'it stops a Steelblade Supremacy turn'},Zyggy:{[K]:'it stops aura attacks'},Jarl:{[W]:'an empty head slot invites a Frostbite',[L]:'it keeps Frostbite out',[S]:'it’s the pick against his aggressive build'},Valda:{[W]:'Halo’s Grace draws cards, and draws feed Seismic Surge'},Aurora:{[S]:'this is a pure race'},Katsu:{}};
+const NAME={[[H,T,V,X]]:['The all-round race set','The most common setup in the plans.'],[[H,S,V,X]]:['The aggro set','For short races, where Tunic is too slow.'],[[W,T,V,L]]:['The fatigue set','Good for long games. It keeps slots filled and has Tunic for late turns.'],[[W,S,V,L]]:['The anti-Frostbite set','For the aggressive Jarl build.'],[[K,S,V,X]]:['The sword stopper','Kabuto shuts off a weapon turn, and Soulbond softens the rest.'],[[K,S,V,N]]:['The mirror set','For beating another Boltyn.'],[[K,T,V,X]]:['The aura stopper','Kabuto for aura attacks, Tunic for a longer game.'],[[H,T,G,X]]:['The Runechant set','Arcane Barrier 1 from Solforge.'],[[H,T,G,N]]:['The wizard set','Arcane Barrier 1, and Snapdragon against Stonewall.'],[[H,T,V,N]]:['The pirate set','Race gear with Snapdragon for Fearless Confrontation.']};
+const EMPTY=['IS IT WINDY, OR AM I MISSING A HELMET?','I CAN’T FIGHT IN MY PYJAMAS!','MY HANDS ARE COLD. ARMS, PLEASE!','WHERE ARE MY BOOTS?'];
+const alt=h=>h.n==='Jarl'?[h.wear,[W,T,V,L]]:[h.wear],diff=(a,b)=>a.filter((x,i)=>x!==b[i]).length,foe=h=>h.n==='Boltyn'?'MYSELF':h.n==='Gravy Bones'?'GRAVY':h.n.toUpperCase();
+const short=n=>n.replace('Fyendal’s Spring ','').replace(' Resolve','').replace('Ironsong ','').replace(' Gauntlet','').replace(' of Unity','');
+let voice=false,wasReady='';
+function judge(g,h){const e=g.findIndex(x=>!x);if(e>=0)return{ready:false,mood:'sad',say:g.every(x=>!x)?`${foe(h)} IS COMING AND I’M IN MY PYJAMAS!`:EMPTY[e]};
+ const sets=alt(h),best=[...sets].sort((a,b)=>diff(a,g)-diff(b,g))[0],n=diff(best,g);
+ if(!n)return{ready:true,mood:'yell',say:h.n==='Jarl'&&g[1]===T?'NOW I AM READY TO OUTLAST JARL!':`NOW I AM READY TO BEAT ${foe(h)}!`};
+ const i=best.findIndex((x,j)=>x!==g[j]),why=WHY[h.n]?.[best[i]],who=h.n==='Boltyn'?'the mirror':h.n;
+ return{ready:false,mood:n>2?'sad':'calm',say:n===1?`So close! Swap ${short(g[i])} for ${short(best[i])}${why?': '+why:''}.`:n===2?`Not quite right for ${who}. Try ${best.filter((x,j)=>x!==g[j]).map(short).join(' and ')}.`:`Against ${who}? In this? Start with ${short(best[i])}${why?', because '+why:''}.`}}
+function sparks(big){if(RM.matches)return;const hl=$('hall');for(let i=0;i<(big?34:12);i++){const s=document.createElement('i'),a=Math.random()*6.3,d=(big?120:60)+Math.random()*(big?190:60);s.className='spk';s.style.cssText=`left:46%;top:${big?55:60}%;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${Math.random()*.15}s`;hl.append(s);setTimeout(()=>s.remove(),1100)}}
+function gear(fresh=-1){const h=M[st.sel],g=st.gear,j=judge(g,h),hl=$('hall');
+ $('kn').innerHTML=knight(g,j.mood,fresh);const sy=$('say');if(sy.textContent!==j.say){sy.textContent=j.say;sy.style.animation='none';sy.offsetWidth;sy.style.animation=''}
+ // the arm swings up after the redraw
+ hl.classList.remove('ready');if(j.ready){hl.offsetWidth;hl.classList.add('ready')}
+ if(fresh>=0)sparks(j.ready);const key=j.ready?st.sel+g.join():'';
+ if(voice&&fresh>=0&&(j.ready?key!==wasReady:true)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(j.say.toLowerCase());u.lang='en-GB';u.pitch=j.ready?.7:.95;u.rate=j.ready?.95:1.1;speechSynthesis.speak(u)}wasReady=key;
+ $('foe').value=st.sel;document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-pressed',g.includes(b.dataset.n)));
+ const on=g.filter(Boolean).map(it),full=on.length===4,nm=NAME[g],fits=M.flatMap(m=>alt(m).map((w,k)=>[m.n==='Boltyn'?'the mirror':m.n+(m.n==='Jarl'?(k?' (fatigue)':' (aggressive)'):''),w])),mine=fits.filter(f=>!diff(f[1],g)).map(f=>f[0]);
+ const near=full&&!mine.length?[...fits].sort((a,b)=>diff(a[1],g)-diff(b[1],g))[0]:null;
+ $('vd').innerHTML=`<h3>${!on.length?'Undressed':!full?'Half dressed':nm?nm[0]:g[1]===S?'Homebrew: short race':'Homebrew: longer game'}</h3><p>${!full?`Still missing: ${SLOT.filter((_,i)=>!g[i]).join(', ').toLowerCase()}.`:nm?nm[1]:'No saved plan wears this combination, so it’s untested.'}</p>`+
+ (mine.length?`<p><b>In the plan against:</b> ${mine.join(', ')}.</p>`:near?`<p><b>Closest plan:</b> ${near[0]}, with ${near[1].filter((x,i)=>x!==g[i]).map(short).join(' and ')}.</p>`:'')+
+ `<div class="tags">${on.map(x=>`<span>${x[2]}</span>`).join('')}</div><div class="stat"><div><b>${on.reduce((a,x)=>a+x[3],0)}</b>damage blocked if each piece blocks once</div><div><b>${on.reduce((a,x)=>a+x[4],0)}</b>pieces that charge when they block</div><div><b>${g.includes(G)?1:0}</b>Arcane Barrier</div></div>`}
+const wear=n=>{const i=it(n)[1];st.gear=st.gear.map((x,k)=>k===i?n:x);gear(i)},doff=i=>{st.gear=st.gear.map((x,k)=>k===i?null:x);gear()};
+$('foe').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n==='Boltyn'?'Boltyn mirror':h.n}</option>`).join('');$('foe').onchange=e=>{pick(+e.target.value);if(judge(st.gear,M[st.sel]).ready)sparks(true)};
+$('dress').onclick=()=>{const w=M[st.sel].wear;st.gear=[...w];gear(4);sparks(true)};$('strip').onclick=()=>{st.gear=[null,null,null,null];gear()};
+$('mix').onclick=()=>{const rnd=()=>SLOT.map((_,i)=>{const a=ITEMS.filter(x=>x[1]===i);return a[Math.random()*a.length|0][0]});let g;do g=rnd();while(!diff(g,st.gear));st.gear=g;gear(4)};
+if('speechSynthesis' in window){$('shout').hidden=false;$('shout').onclick=()=>{voice=!voice;pressed('shout',voice);speechSynthesis.cancel();if(voice)speechSynthesis.speak(new SpeechSynthesisUtterance('Raydn is ready'))}}
+$('kn').addEventListener('click',e=>{const p=e.target.closest('[data-s]');if(p)doff(+p.dataset.s)});
+$('try').onclick=()=>{$('armory').scrollIntoView();$('dress').click()};
+// drag with mouse, pen or finger; a press without movement counts as a tap
+{let d=null;const over=e=>{const r=$('hall').getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom},end=()=>{d?.g?.remove();$('hall').classList.remove('aim');d=null;hide()};let dragged=false;
+$('rack').addEventListener('pointerdown',e=>{const b=e.target.closest('.it');if(!b||e.button)return;d={b,x:e.clientX,y:e.clientY,g:null};dragged=false;b.setPointerCapture(e.pointerId)});
+$('rack').addEventListener('pointermove',e=>{if(!d)return;if(!d.g&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>7){d.g=d.b.querySelector('svg').cloneNode(true);d.g.setAttribute('class','ghost');document.body.append(d.g);dragged=true;hide()}if(d.g){d.g.style.left=e.clientX+'px';d.g.style.top=e.clientY+'px';$('hall').classList.toggle('aim',over(e));
+ if(e.clientY<70)scrollBy({top:-14,behavior:'instant'});else if(e.clientY>innerHeight-50)scrollBy({top:14,behavior:'instant'})}});
+$('rack').addEventListener('pointerup',e=>{if(d?.g&&over(e))wear(d.b.dataset.n);end()});$('rack').addEventListener('pointercancel',end);
+$('rack').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b||dragged){dragged=false;return}st.gear.includes(b.dataset.n)?doff(it(b.dataset.n)[1]):wear(b.dataset.n)})}
 
 // ---- turn order
 {const x=v=>(v-20)/60*100;$('dum').innerHTML=M.filter(h=>h.fs).sort((a,b)=>(b.fs[0]-b.fs[1])-(a.fs[0]-a.fs[1])).map(h=>{const[a,b]=h.fs,lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="dum" data-t="${h.n}: ${a}% first, ${b}% second"><b>${h.n==='Boltyn'?'Mirror':h.n}</b><div class="track"><i class="lk" style="--c:var(--ink);left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><i class="dot" style="--c:var(--b);left:${x(a)}%"></i><i class="dot sq" style="--c:var(--i);left:${x(b)}%"></i><span class="lb" style="right:${100-x(lo)}%;margin-right:13px">${lo}</span><span class="lb" style="left:${x(hi)}%;margin-left:13px">${hi}</span></div></div>`}).join('')+'<p class="sm soft" style="text-align:center;padding-left:104px">Win %, dashed line is 50</p>'}
@@ -375,6 +486,6 @@ $('who').onchange=$('rds').onchange=()=>{$('day').innerHTML='';hist()};
 $('play').onclick=()=>{const d=DK[$('who').selectedIndex],bag=st.cnt.flatMap((c,i)=>Array(c).fill(i)),n=+$('rds').value;let w=0,o='';for(let r=0;r<n;r++){const h=M[bag[Math.random()*bag.length|0]],win=Math.random()*100<h[d[1]];w+=win;o+=`<div style="--c:var(${win?'--key':'--bad'});--k:var(--onkey);animation-delay:${r*140}ms">${h.n}<small>${win?'Win':'Loss'}</small></div>`}
  $('day').innerHTML=o+`<div style="--c:var(--yel);--k:#1a1446;animation-delay:${n*140}ms">Final<small>${w}–${n-w}</small></div>`};
 
-const start=d=>{if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
+const start=d=>{st.gear??=[...M[st.sel].wear.slice(0,3),null];if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
 window.claude?.hot?.snapshot(()=>st);start({});if(fromHash())$('plan').scrollIntoView({behavior:'instant'});window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
 }</script></body></html>
