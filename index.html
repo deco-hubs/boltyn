@@ -231,11 +231,11 @@ html{scroll-padding-top:82px}
 const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
 // name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
 const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',2,'ce'],['Soul Shield','y',1,'ss']];
-const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],mort:[{ex:3,ce:1,rb:1,tf:1},'bolt','b'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
 const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
 const M=[
 ['Jarl',[0],29,39,167,'all',[W,S,V,L],['Work out early whether he is aggressive or fatigue. Swap Soulbond for Tunic against fatigue.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Fetch Spirit of Eirina with Beacon. These games are long.'],,60,45],
-['Mortimer',[0],59,46,22,'trap',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
+['Mortimer',[0],59,46,22,'mort',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
 ['Fang',[0],41,44,184,'fang',[H,T,V,X],['Race. Fealty tokens win her the long game.','With Suraya or Beacon in the opening hand, build the Suraya turn instead.','Spend equipment early to keep attacking.','Expect Kabuto: 78% of Fang decks play it.'],[47,40],32,27],
 ['Dorinthea',[0],30,34,74,'dori',[K,S,V,X],['Stop Dawnblade growing: fully block the first swing.','Save Kabuto for a Steelblade Supremacy turn.','Block with equipment or from arsenal, not from hand.','Play key cards before swinging Raydn.'],[32,37],38,45],
 ['Gravy Bones',[0],52,51,102,'gravy',[H,T,V,N],['Clear small allies with spare attacks and send the rest at Gravy.','One Raydn swing kills any small ally.','Keep important cards out of arsenal.','Save Snapdragon for Fearless Confrontation.'],,57,40,2],
@@ -252,7 +252,7 @@ const M=[
 ['Zyggy',[0],65,66,20,'zyg',[K,T,V,X],['Use Kabuto on aura attacks. Reality Refractor makes auras weapons, so it stops them.'],,68,47],
 ['Rhinar',[0],55,68,31,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,56,48],
 ['Kayo',[0],73,64,15,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,61,38],
-['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Same 60 cards as Mortimer.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37,2],
+['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Like Mortimer, but with 1 Edict instead of the Cataclysm.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37,2],
 ['Teklovossen',[0],64,55,34,'race',[H,T,V,X],['Win before four Evos are equipped.'],,30,14]
 ].map(a=>({n:a[0],p:a[1],pa:a[2],on:a[3],m:a[4],plan:a[5],wear:a[6],tips:a[7],fs:a[8],ira:a[9],hala:a[10],un:a[11],bl:a[3]+(a[2]-a[3])*a[4]/(a[4]+35)}));
 const SHARE=true,BY='FourGoAgain',who=()=>'';
@@ -329,7 +329,7 @@ function pick(i){st.sel=i;const h=M[i],q=plan(h);
  $('pv').innerHTML=[['pa','paper'],['on','online'],['bl','combined']].map(([k,l])=>`<div><b class="${h[k]<45?'lo':''}">${Math.round(h[k])}%</b>${l}</div>`).join('');
  $('ps').textContent=small(h)?`Only ${h.m} paper matches, so trust the online number more.`:h.tips[0];
  $('mt').textContent=`${h.n}: ${q.tot} cards`;
- $('untested').textContent=(h.un===1?'Untested plan, borrowed from Mortimer. ':h.un?'Untested plan. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='gravy'?'Going second, leave out Roaring Beam and play 62.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
+ $('untested').textContent=(h.un?'Untested plan. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='gravy'?'Going second, leave out Roaring Beam and play 62.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
  const n=q.tot-55+(q.out?1:0);$('ct').textContent=`Bring in ${n} of 14`;
  $('ticks').innerHTML=Array.from({length:q.tot},(_,j)=>`<i class="${j>=q.tot-n?'n':''}"></i>`).join('');$('ticks').setAttribute('aria-label',`${q.tot-n} core cards and ${n} from inventory`);
  $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
@@ -461,10 +461,10 @@ Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
 Mortimer:[2,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
  ['Attack from the first turn. The aim is to win by turn 8, before his diseases wear you down.','Block with equipment and spare cards only.'],
  ['Use the whole hand every turn. Inertia puts your hand and arsenal on the bottom of the deck.','Attack from hand. Frailty takes 1 power from your weapon and from attacks played out of arsenal.','Get go again from Boltyn’s ability after blocks. Frailty Trap only triggers on an attack that already has it.'],
- ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Edict of Steel sharpens Raydn, which helps the weapon keep up when Frailty takes 1 power away.'],
+ ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Celestial Cataclysm is a finisher: 7 power with go again for three cards in soul. Frailty doesn’t touch it if you play it from hand.'],
  [['Inertia','If Ponder and Inertia are both waiting, resolve Inertia first. Then you keep the card Ponder draws.'],['Mutually Assured Destruction','Don’t play a reaction into it. The first one gives you a Bloodrot Pox and banishes the top of your deck.'],['Surgical Extraction','Its contract wants blue cards and this list has none, so it never pays him.']],
  ['Blocking too much and falling behind in the race.','Giving up equipment for nothing in the first turns.'],
- ['Edict of Steel now fills Command and Conquer’s old slot, and that change hasn’t been tested.','Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
+ ['Does Cataclysm fit a race that should end by turn 8? Edict stays out because Mortimer hands out so much Frailty. This version hasn’t been tested.','Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
  [['FourGoAgain on Mortimer (older, slower plan)','-66AqDS_-zA']]],
 Fang:[2,'Go first: 47% against 40% online.',
  ['Look for Suraya or Beacon in the opening hand. With one of them, build the Suraya turn. Without, race.','Charge and attack at once. The long game belongs to her.'],
@@ -495,14 +495,14 @@ Riptide:[0,'Little difference: 52% first and 49% second.',
  ['Every trap that triggers also deals 1 damage. Count that in when you’re both low.'],
  [['Bloodrot, Pendulum and Spike Pit Trap','Trigger if you’ve used a reaction on that link.'],['Buzzsaw, Inertia and Boulder Trap','Trigger on an attack above its base power.'],['Frailty, Collapsing and Tarpit Trap','Trigger on an attack with go again.']],
  ['Putting everything on one attack: go again, extra power and a reaction all have a trap waiting.'],
- ['The whole plan is borrowed from Mortimer and hasn’t been tested.'],[]],
+ ['The whole plan is untested.'],[]],
 Betsy:[0,'Go first: 57% against 45% online, on a small sample.',
  ['Race before her Gold and card advantage add up.'],
  ['Stop Pile Driver now and then. The winner of the wager gets the Gold, so a stopped hit gives it to you.','Add equipment when you block a wagering attack. She can pay 2 for overpower, and then only one action card can block.','Use your arsenal. Many lists play three Command and Conquer.'],
  ['Open the big turn with Exude, to keep Staunch Response out of it.'],
  [['Staunch Response','The red one blocks 7, or 10 if she pays four more.'],['Pile Driver','Swings for 6 and wagers a Gold.']],
  ['Counting on two action cards to block, when overpower only allows one.'],
- ['The plan is borrowed from Mortimer and hasn’t been tested.','If she turns out to be pure fatigue, do all 14 inventory cards work better, as against Jarl?'],[]],
+ ['The plan is untested.','If she turns out to be pure fatigue, do all 14 inventory cards work better, as against Jarl?'],[]],
 Vynnset:[1,'Go first. It matters a lot: 52% against 38% online.',
  ['Race hard from turn one, before Runechants build up.','Wear Solforge. Arcane Barrier 1 lets you pay 1 to prevent 1 Runechant damage.'],
  ['Use hand and arsenal before you pass. If you lose life on her turn, the Widespread attacks banish what you kept.','Collect chargers for V while you keep attacking.'],
