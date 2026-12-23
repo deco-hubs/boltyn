@@ -231,14 +231,14 @@ html{scroll-padding-top:82px}
 const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
 // name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
 const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',2,'ce'],['Soul Shield','y',1,'ss']];
-const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
 const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
 const M=[
 ['Jarl',[0],29,39,167,'all',[W,S,V,L],['Work out early whether he is aggressive or fatigue. Swap Soulbond for Tunic against fatigue.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Fetch Spirit of Eirina with Beacon. These games are long.'],,60,45],
-['Mortimer',[0],59,46,22,'trap',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33],
+['Mortimer',[0],59,46,22,'trap',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
 ['Fang',[0],41,44,184,'fang',[H,T,V,X],['Race. Fealty tokens win her the long game.','With Suraya or Beacon in the opening hand, build the Suraya turn instead.','Spend equipment early to keep attacking.','Expect Kabuto: 78% of Fang decks play it.'],[47,40],32,27],
 ['Dorinthea',[0],30,34,74,'dori',[K,S,V,X],['Stop Dawnblade growing: fully block the first swing.','Save Kabuto for a Steelblade Supremacy turn.','Block with equipment or from arsenal, not from hand.','Play key cards before swinging Raydn.'],[32,37],38,45],
-['Gravy Bones',[0],52,51,102,'race',[H,T,V,N],['Clear small allies with spare attacks and send the rest at Gravy.','One Raydn swing kills any small ally.','Keep important cards out of arsenal.','Save Snapdragon for Fearless Confrontation.'],,57,40],
+['Gravy Bones',[0],52,51,102,'gravy',[H,T,V,N],['Clear small allies with spare attacks and send the rest at Gravy.','One Raydn swing kills any small ally.','Keep important cards out of arsenal.','Save Snapdragon for Fearless Confrontation.'],,57,40,2],
 ['Riptide',[0],71,51,24,'trap',[H,T,V,X],['Race, and lead with Exude to switch his traps off.','Boltyn’s ability counts as a reaction, so it can trigger traps.','Swing your least important attack first to draw a trap out.'],[52,49],45,32,1],
 ['Betsy',[0],54,52,35,'trap',[H,T,V,X],['Race before her value takes over.','Exude switches off Staunch Response unless a card of 4 or more power blocks it.','Stop Pile Driver now and then, so you win the Gold.'],[57,45],44,47,1],
 ['Vynnset',[0],60,45,40,'race',[H,T,G,X],['Race hard before Runechants build up.','Work towards one big V turn. It usually decides the game.','Use hand and arsenal before passing.'],[52,38],71,48],
@@ -252,7 +252,7 @@ const M=[
 ['Zyggy',[0],65,66,20,'zyg',[K,T,V,X],['Use Kabuto on aura attacks. Reality Refractor makes auras weapons, so it stops them.'],,68,47],
 ['Rhinar',[0],55,68,31,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,56,48],
 ['Kayo',[0],73,64,15,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,61,38],
-['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Same 60 cards as Mortimer.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37],
+['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Same 60 cards as Mortimer.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37,2],
 ['Teklovossen',[0],64,55,34,'race',[H,T,V,X],['Win before four Evos are equipped.'],,30,14]
 ].map(a=>({n:a[0],p:a[1],pa:a[2],on:a[3],m:a[4],plan:a[5],wear:a[6],tips:a[7],fs:a[8],ira:a[9],hala:a[10],un:a[11],bl:a[3]+(a[2]-a[3])*a[4]/(a[4]+35)}));
 const SHARE=true,BY='FourGoAgain',who=()=>'';
@@ -321,7 +321,7 @@ SRC.forEach(s=>$('s-'+s[0]).onclick=()=>{st.src=s[0];pick(st.sel)});
 $('opp').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n}${SHARE?'':h.p.length?': '+who(h):' (not expected)'}</option>`).join('');
 $('opp').onchange=e=>{pick(+e.target.value);link()};$('g1').onclick=()=>{st.go=1;pick(st.sel)};$('g2').onclick=()=>{st.go=2;pick(st.sel)};
 $('toplan').onclick=()=>$('plan').scrollIntoView();$('toarm').onclick=()=>$('armory').scrollIntoView();
-function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else add.sg=3}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
+function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else if(m==='g')add.sg=3}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
 function pick(i){st.sel=i;const h=M[i],q=plan(h);
  SRC.forEach(s=>pressed('s-'+s[0],s[0]===st.src));pressed('g1',st.go===1);pressed('g2',st.go===2);$('opp').value=i;
  $('avg').textContent=(F.reduce((x,f)=>x+f[st.src]*f.p.length,0)/TOT).toFixed(0)+'%';
@@ -329,7 +329,7 @@ function pick(i){st.sel=i;const h=M[i],q=plan(h);
  $('pv').innerHTML=[['pa','paper'],['on','online'],['bl','combined']].map(([k,l])=>`<div><b class="${h[k]<45?'lo':''}">${Math.round(h[k])}%</b>${l}</div>`).join('');
  $('ps').textContent=small(h)?`Only ${h.m} paper matches, so trust the online number more.`:h.tips[0];
  $('mt').textContent=`${h.n}: ${q.tot} cards`;
- $('untested').textContent=(h.un?'Untested plan, borrowed from Mortimer. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
+ $('untested').textContent=(h.un===1?'Untested plan, borrowed from Mortimer. ':h.un?'Untested plan. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='gravy'?'Going second, leave out Roaring Beam and play 62.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
  const n=q.tot-55+(q.out?1:0);$('ct').textContent=`Bring in ${n} of 14`;
  $('ticks').innerHTML=Array.from({length:q.tot},(_,j)=>`<i class="${j>=q.tot-n?'n':''}"></i>`).join('');$('ticks').setAttribute('aria-label',`${q.tot-n} core cards and ${n} from inventory`);
  $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
@@ -481,13 +481,13 @@ Dorinthea:[1,'Little difference: 32% first and 37% second online, on a small sam
  [['Overpower and Singing Steelblade','Both get much better if a card from hand blocked. Count on them before you block that way.'],['Steelblade Supremacy','+2 power and a card for each hit. This is the turn to stop.'],['Blunten','You discard a card when it blocks a weapon attack.']],
  ['Letting the first hit through to save a card.','Relying on a Lumina turn while her Kabuto is still up.'],
  ['How much easier is she since 7 December? Decimator Great Axe and Ripple Away are banned, and most results are older than that.'],[]],
-'Gravy Bones':[2,'Go first. It is an even race, and the first turn matters.',
+'Gravy Bones':[2,'Go first, with 63 cards. Going second, leave out Roaring Beam and play 62.',
  ['Attack Gravy from the start and pick off allies with whatever is spare.','Bait Fearless Confrontation, or keep Snapdragon for it. It lowers an attack’s power, and Boltyn’s go again needs power above base.'],
  ['Clear Riggermortis, Sawbones and Anka when it costs you one attack. A charged Raydn swing kills any of them.','Lumina and Bolt of Courage also pay off when they hit an ally.','Keep nothing important in arsenal.'],
  ['Have a plan for Chum before you start the big turn. He has 6 life, and can force every attack onto himself.','Exude can force Chum out early, and stops Quickdodge Flexors.'],
  [['Chum, Friendly First Mate','Taps and discards a watery grave card at instant speed: you must attack him if you can.'],['Conqueror of the High Seas','Destroys your arsenal on hit, and makes Gold for each card.'],['Oysten, Heart of Gold','Leaves a Gold when he dies. Don’t give Gravy his first one early.'],['Fearless Confrontation','-1 power from hand, at instant speed.']],
  ['Chasing every ally and forgetting the hero.','Leaving a key card in arsenal.'],
- ['Would 64 cards with more attacks be better than 60?'],
+ ['Is the bigger deck right? It keeps the attacks coming, but you see a charger slightly less often. Kashy’s published deck plays 64 here. This version hasn’t been tested.'],
  [['Gravy Bones matchup video','JchIctSreyc']]],
 Riptide:[0,'Little difference: 52% first and 49% second.',
  ['Race. He has 38 life, not 40.','Lead with Exude. Most traps are defense reactions, so the lock turns them off.'],
