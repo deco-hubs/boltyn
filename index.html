@@ -223,8 +223,8 @@ html{scroll-padding-top:82px}
 <script>{
 const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
 // name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
-const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Command and Conquer','r',1,'cc'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',1,'ce'],['Soul Shield','y',1,'ss']];
-const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,cc:1,st:1,ce:1,ss:1},0,0],trap:[{cc:1,ex:3,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',2,'ce'],['Soul Shield','y',1,'ss']];
+const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
 const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
 const M=[
 ['Jarl',[0],29,39,167,'all',[W,S,V,L],['Work out early whether he is aggressive or fatigue. Swap Soulbond for Tunic against fatigue.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Fetch Spirit of Eirina with Beacon. These games are long.'],,60,45],
@@ -446,7 +446,7 @@ const NOTES={
 Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
  ['Find out which Jarl this is. The aggressive one swings early; the fatigue one blocks, plays auras and lets you run out of cards.','Against the fatigue build, Tunic is better than Soulbond. You choose equipment before you see any cards, so find out what the Jarls near you play.','Keep the equipment on. An Ice card only makes a Frostbite in an empty equipment slot.'],
  ['Don’t trade cards one for one with the fatigue build. Build soul and wait for a turn that matters.','Under Frostbite, play your least important card first. Any card or ability you use destroys the token.','Fetch Spirit of Eirina with Beacon, not V. In a long game, a Lumina at instant speed is worth more.','Beckoning Light puts attacks back on the deck, which is how you outlast him.'],
- ['Win with a few big turns: Lumina, V or Celestial Cataclysm. Cataclysm needs three cards in soul.','Lead with Raydn, or keep a resource floating, so Crown of Frozen Thoughts doesn’t stop the turn.'],
+ ['Win with a few big turns: Lumina, V or Celestial Cataclysm. Each Cataclysm costs three cards from soul, so plan for one at a time.','Charge a Cataclysm you can’t use yet. It is a yellow Light card, so it counts for V too.','Lead with Raydn, or keep a resource floating, so Crown of Frozen Thoughts doesn’t stop the turn.'],
  [['Oaken Old','Fused, it has 9 power and dominate, and a hit costs you two cards from hand. Save Soul Shield for it.'],['Tear Asunder','Gives his next Guardian attack dominate and a two-card discard. Keep a Saving Grace in arsenal.'],['Peaceful Sanctuary','Nobody can create aura tokens until his next action phase, so no Courage and no Ponder. Players rate Exude as essential here, largely because of this card.'],['Crown of Frozen Thoughts','Freezes you until his next turn when it blocks. Raydn is a good bait.']],
  ['Breaking equipment early and filling your side with Frostbites.','Planning a Suraya turn against a fast build.'],
  ['Does Snapdragon earn its place, saved for the V turn to get past Crown?','Would a 60-card version do better against the aggressive build?'],
@@ -454,10 +454,10 @@ Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
 Mortimer:[2,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
  ['Attack from the first turn. The aim is to win by turn 8, before his diseases wear you down.','Block with equipment and spare cards only.'],
  ['Use the whole hand every turn. Inertia puts your hand and arsenal on the bottom of the deck.','Attack from hand. Frailty takes 1 power from your weapon and from attacks played out of arsenal.','Get go again from Boltyn’s ability after blocks. Frailty Trap only triggers on an attack that already has it.'],
- ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Command and Conquer stops defense reactions too, and clears a trap out of arsenal if it hits.'],
+ ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Edict of Steel sharpens Raydn, which helps the weapon keep up when Frailty takes 1 power away.'],
  [['Inertia','If Ponder and Inertia are both waiting, resolve Inertia first. Then you keep the card Ponder draws.'],['Mutually Assured Destruction','Don’t play a reaction into it. The first one gives you a Bloodrot Pox and banishes the top of your deck.'],['Surgical Extraction','Its contract wants blue cards and this list has none, so it never pays him.']],
  ['Blocking too much and falling behind in the race.','Giving up equipment for nothing in the first turns.'],
- ['Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
+ ['Edict of Steel now fills Command and Conquer’s old slot, and that change hasn’t been tested.','Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
  [['FourGoAgain on Mortimer (older, slower plan)','-66AqDS_-zA']]],
 Fang:[2,'Go first: 47% against 40% online.',
  ['Look for Suraya or Beacon in the opening hand. With one of them, build the Suraya turn. Without, race.','Charge and attack at once. The long game belongs to her.'],
@@ -518,7 +518,7 @@ Boltyn:[2,'Go first. 59% against 41%, the biggest gap of all.',
  ['When Lumina comes, block the first Raydn swing with Kabuto. Every further swing is cancelled.','On your own big turn, expect the same trick. V isn’t a weapon, so Kabuto doesn’t stop it.'],
  [['Kabuto','Whoever still has it decides when Lumina is safe.'],['Stonewall Gauntlet','Lowers your power so Boltyn’s go again fails. Snapdragon ignores power.']],
  ['Using Kabuto on an ordinary turn.'],
- ['Solforge instead of Versus, for quick early soul.','Command and Conquer as the Beacon target in an aggressive mirror.'],[]],
+ ['Solforge instead of Versus, for quick early soul.'],[]],
 Levia:[0,'Go first by default.',
  ['Race at your own pace. This is one of the good matchups.'],
  ['Keep Saving Grace for one large attack instead of spending it on the first one.'],
@@ -553,7 +553,7 @@ Valda:[1,'Go first by default.',
  ['Use Soul Shield or Saving Grace on the dominated attack, then win on your own big turn.'],
  [['Bolt of Courage','Draws on hit if you’ve charged. That gives a Surge.'],['Halo’s Grace and Warband','Both draw when a yellow card is charged with them. Warband is safe as long as you only block with it.']],
  ['Charging a yellow card for the extra draw out of habit.'],
- ['Is a card from Bolt ever worth the Surge?'],[]],
+ ['Is a card from Bolt ever worth the Surge?','If the games go long, would two Celestial Cataclysms beat the two Edicts?'],[]],
 Zyggy:[1,'Go first by default.',
  ['Race. This is one of the best matchups online.'],
  ['Block an aura attack with Kabuto. Reality Refractor turns auras into weapons, so the rest can’t attack that turn.'],
@@ -581,7 +581,7 @@ Huntsman:[1,'Go first, with the third Roaring Beam. Going second, play the yello
  ['Finish early. Huntsman can run Boltyn out of cards in a long game, which makes him harder than Mortimer.'],
  [['Contract cards','Each one lets him look at the top of your deck and put it on the bottom.']],
  ['Waiting for a Suraya turn. It has worked, but it isn’t the plan.'],
- ['Does Command and Conquer hit often enough to matter?'],[]],
+ ['Edict of Steel now fills Command and Conquer’s old slot. Is one less way past defense reactions a problem?'],[]],
 Teklovossen:[0,'Go first. You’re racing a clock.',
  ['Attack from turn one, before the Evos are in place.'],
  ['Count the equipped Evos. Four is the number to beat.'],
@@ -657,7 +657,7 @@ $('lanes').innerHTML=[['Raydn twice',[['Charge Banneret of Swordsmanship','Makes
 ['The V chain',[['Activate Ironsong Versus','Before V, so the chain holds'],['Play V, charging Light cards','+1 to every attack per card'],['Keep attacking','Don’t play Lumina unless Eirina is out']]],
 ['The Exude lock',[['Attack with Exude early','4 power, no reactions or instants'],['They block with equal power','The lock turns off'],['Charge on a later link','+1 can turn the lock back on']]],
 ['The hidden blade',[['Attack with Raydn for 0','Looks harmless'],['Beacon, spending all soul','+1 power per soul banished'],['Roaring Beam charges itself','Raydn jumps by 3']]]].map(l=>`<div class="lane"><h3>${l[0]}</h3><div class="chain">${l[1].map(x=>`<div class="lk2">${x[0]}<small>${x[1]}</small></div>`).join('')}</div></div>`).join('');
-const BQ=[['Most turns','Lumina Ascension'],['High soul','Battlefield Beacon'],['Tunic resource ready','V of the Vanguard'],['Aggressive mirror','Command and Conquer'],['Low soul','A Banneret'],['Long game, especially Jarl','Spirit of Eirina']];
+const BQ=[['Most turns','Lumina Ascension'],['High soul','Battlefield Beacon'],['Tunic resource ready','V of the Vanguard'],['Low soul','A Banneret'],['Long game, especially Jarl','Spirit of Eirina']];
 $('bq').innerHTML=BQ.map((b,i)=>`<button id="bq${i}">${b[0]}</button>`).join('');
 const bq=i=>{st.bq=i;$('ba').textContent=BQ[i][1];BQ.forEach((_,j)=>pressed('bq'+j,j===i))};BQ.forEach((_,i)=>$('bq'+i).onclick=()=>bq(i));
 
