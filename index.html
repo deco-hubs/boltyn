@@ -260,28 +260,28 @@ html{scroll-padding-top:82px}
 const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
 // name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
 const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',2,'ce'],['Soul Shield','y',1,'ss']];
-const P={jarl:[{ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],mort:[{ex:3,ce:1,rb:1,tf:1},'bolt','b'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const P={jarl:[{ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],mort:[{ex:3,ce:1,rb:1,tf:1},'bolt','b'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],hunt:[{ex:2,ed:2,sg:3,ce:1,st:1,rb:1,tf:1},0,'s'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
 const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
 const M=[
 ['Jarl',[0],29,39,167,'jarl',[W,T,V,L],['Aim to win around turns 10 to 16. Don’t plan to outlast him.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Leave Exude out: a Guardian attack with 4 or more power switches it off.'],,60,45],
-['Mortimer',[0],59,46,22,'mort',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
+['Mortimer',[0],59,46,22,'mort',[H,T,V,X],['Race, but there is no turn deadline: longer games did about as well.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
 ['Fang',[0],41,44,184,'fang',[H,T,V,X],['Race. Fealty tokens win her the long game.','With Suraya or Beacon in the opening hand, build the Suraya turn instead.','Spend equipment early to keep attacking.','Expect Kabuto: 78% of Fang decks play it.'],[47,40],32,27],
 ['Dorinthea',[0],30,34,74,'dori',[K,S,V,X],['Stop Dawnblade growing: fully block the first swing.','Save Kabuto for a Steelblade Supremacy turn.','Block with equipment or from arsenal, not from hand.','Play key cards before swinging Raydn.'],[32,37],38,45],
 ['Gravy Bones',[0],52,51,102,'gravy',[H,T,V,N],['Clear small allies with spare attacks and send the rest at Gravy.','One Raydn swing kills any small ally.','Keep important cards out of arsenal.','Save Snapdragon for Fearless Confrontation.'],,57,40,2],
-['Riptide',[0],71,51,24,'trap',[H,T,V,X],['Race, and lead with Exude to switch his traps off.','Boltyn’s ability counts as a reaction, so it can trigger traps.','Swing your least important attack first to draw a trap out.'],[52,49],45,32,1],
+['Riptide',[0],71,51,24,'trap',[H,S,V,X],['Race, and lead with Exude to switch his traps off.','Boltyn’s ability counts as a reaction. Traps only see it if you use it before they defend.','Swing your least important attack first to draw a trap out.'],[52,49],45,32,1],
 ['Betsy',[0],54,52,35,'trap',[H,T,V,X],['Race before her value takes over.','Exude switches off Staunch Response unless a card of 4 or more power blocks it.','Stop Pile Driver now and then, so you win the Gold.'],[57,45],44,47,1],
 ['Vynnset',[0],60,45,40,'race',[H,T,G,X],['Race hard before Runechants build up.','Work towards one big V turn. It usually decides the game.','Use hand and arsenal before passing.'],[52,38],71,48],
 ['Aurora',[0],50,46,123,'grace',[H,S,V,X],['Race. She attacks wide but defends poorly.','Go first by default, and test second: Kashy chose it at Wakefield and won.','Charge every turn cycle, so Soulbond prevents 1.'],[48,42],55,40],
 ['Boltyn',[0],50,50,0,'grace',[K,S,V,N],['Save Kabuto for their Lumina turn.','Keep a Saving Grace for the biggest Raydn swing.','Block with cards that aren’t attacks.','Snapdragon beats Stonewall Gauntlet.'],[59,41],41,55],
 ['Levia',[0],66,61,221,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: her 6-power cards block it easily.'],,48,46],
-['Katsu',[0],69,57,13,'grace',[H,S,V,X],['Stop the first hit of the turn. It fetches his combo card.','If it got through, break the chain on the third hit.'],,63,50],
-['Puffin',[0],67,59,45,'race',[H,T,V,X],['Race. Puffin defends poorly and starts slowly.'],,65,38],
+['Katsu',[0],69,57,13,'grace',[H,S,V,X],['Stop the first attack action card from hitting. It fetches his combo card; a weapon hit doesn’t.','If it got through, break the chain on the third hit.'],,63,50],
+['Puffin',[0],67,59,45,'race',[H,S,V,X],['Race. Puffin defends poorly and starts slowly.'],,65,38,1],
 ['Oscilio',[0],56,55,62,'race',[H,T,G,N],['Race. Blocking does little against arcane damage.','Exude can stop instants, and Solforge gives Arcane Barrier 1.'],,48,40],
 ['Valda',[0],74,53,19,'valda',[W,T,V,L],['Don’t draw cards during an action phase. It gives Seismic Surge tokens.','Suraya’s Ponder draws in the end phase and is safe.'],,67,36],
 ['Zyggy',[0],65,66,20,'zyg',[K,T,V,X],['Use Kabuto on aura attacks. Reality Refractor makes auras weapons, so it stops them.'],,68,47],
 ['Rhinar',[0],55,68,31,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,56,48],
 ['Kayo',[0],73,64,15,'grace',[H,T,V,X],['Keep Saving Grace for one large attack.','Leave Exude out: 6-power cards block it easily.'],,61,38],
-['Huntsman',[0],43,40,49,'trap',[H,T,V,X],['Like Mortimer, but with 1 Edict instead of the Cataclysm.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37,2],
+['Huntsman',[0],43,40,49,'hunt',[H,T,V,X],['Go to 66 cards so you don’t run out.','Race, so he can’t spend cards on disruption.','Commit one Lumina at a time.'],,38,37,2],
 ['Teklovossen',[0],64,55,34,'race',[H,T,V,X],['Win before four Evos are equipped.'],,30,14]
 ].map(a=>({n:a[0],p:a[1],pa:a[2],on:a[3],m:a[4],plan:a[5],wear:a[6],tips:a[7],fs:a[8],ira:a[9],hala:a[10],un:a[11],bl:a[3]+(a[2]-a[3])*a[4]/(a[4]+35)}));
 const SHARE=true,BY='FourGoAgain',who=()=>'';
@@ -350,7 +350,7 @@ SRC.forEach(s=>$('s-'+s[0]).onclick=()=>{st.src=s[0];pick(st.sel)});
 $('opp').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n}${SHARE?'':h.p.length?': '+who(h):' (not expected)'}</option>`).join('');
 $('opp').onchange=e=>{pick(+e.target.value);link()};$('g1').onclick=()=>{st.go=1;pick(st.sel)};$('g2').onclick=()=>{st.go=2;pick(st.sel)};
 $('toplan').onclick=()=>$('plan').scrollIntoView();$('toarm').onclick=()=>$('armory').scrollIntoView();
-function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else if(m==='g')add.sg=3}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
+function plan(h){const[a,o,m]=P[h.plan],add={...a};let out=o;if(st.go===2&&m){delete add.rb;if(m==='b')out=0;else if(m==='g')add.sg=3;else if(m==='s')add.ss=1}return{add,out,tot:55+Object.values(add).reduce((x,y)=>x+y,0)-(out?1:0),same:!m}}
 function pick(i){st.sel=i;const h=M[i],q=plan(h);
  SRC.forEach(s=>pressed('s-'+s[0],s[0]===st.src));pressed('g1',st.go===1);pressed('g2',st.go===2);$('opp').value=i;
  $('avg').textContent=(F.reduce((x,f)=>x+f[st.src]*f.p.length,0)/TOT).toFixed(0)+'%';
@@ -358,7 +358,7 @@ function pick(i){st.sel=i;const h=M[i],q=plan(h);
  $('pv').innerHTML=[['pa','paper'],['on','online'],['bl','combined']].map(([k,l])=>`<div><b class="${h[k]<45?'lo':''}">${Math.round(h[k])}%</b>${l}</div>`).join('');
  $('ps').textContent=small(h)?`Only ${h.m} paper matches, so trust the online number more.`:h.tips[0];
  $('mt').textContent=`${h.n}: ${q.tot} cards`;
- $('untested').textContent=(h.un?'Untested plan. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='gravy'?'Going second, leave out Roaring Beam and play 62.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
+ $('untested').textContent=(h.un?'Untested plan. ':'')+(q.same?'The plan is the same going first or second.':st.go===1?'The default plan.':h.plan==='gravy'?'Going second, leave out Roaring Beam and play 62.':h.plan==='hunt'?'Going second, Soul Shield replaces Roaring Beam.':h.plan==='grace'||h.plan==='valda'?'Going second, the third Saving Grace replaces Roaring Beam.':'Going second, a yellow Bolt replaces Roaring Beam.');
  const n=q.tot-55+(q.out?1:0);$('ct').textContent=`Bring in ${n} of 14`;
  $('ticks').innerHTML=Array.from({length:q.tot},(_,j)=>`<i class="${j>=q.tot-n?'n':''}"></i>`).join('');$('ticks').setAttribute('aria-label',`${q.tot-n} core cards and ${n} from inventory`);
  $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
@@ -488,12 +488,12 @@ Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
  ['Does Snapdragon earn its place, saved for the V turn to get past Crown?','Does the 66-card plan hold up? It has not been tested yet.'],
  [['FourGoAgain on Jarl','PRcoXcrQjiQ'],['Jarl matchup video','0Cl4_GDn7JQ'],['Soul Shield against Jarl','TX9ZEuLKNyk']]],
 Mortimer:[2,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
- ['Attack from the first turn. The aim is to win by turn 8, before his diseases wear you down.','Block with equipment and spare cards only.'],
- ['Use the whole hand every turn. Inertia puts your hand and arsenal on the bottom of the deck.','Attack from hand. Frailty takes 1 power from your weapon and from attacks played out of arsenal.','Get go again from Boltyn’s ability after blocks. Frailty Trap only triggers on an attack that already has it.'],
+ ['Attack from the first turn. There is no turn deadline: online, games of 9 to 12 turns did about as well as shorter ones.','Block with equipment and spare cards only.','While infected, don’t stack blockers unless the on-hit effect is worth stopping. Cadaver Handlers gives every defending card -1 defense.','On turns you aren’t infected, block: Handlers can’t be activated then.','Watch his Silver. Re-equipping Handlers and giving an attack go again both cost 2.'],
+ ['Use the whole hand every turn. Inertia puts your hand and arsenal on the bottom of the deck.','Attack from hand. Frailty takes 1 power from your weapon and from attacks played out of arsenal.','Get go again from Boltyn’s ability after blocks. Frailty Trap only looks at attacks that already have it, but he can still play the trap afterwards.'],
  ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Celestial Cataclysm is a finisher: 7 power with go again for three cards in soul. Frailty doesn’t touch it if you play it from hand.'],
- [['Inertia','If Ponder and Inertia are both waiting, resolve Inertia first. Then you keep the card Ponder draws.'],['Mutually Assured Destruction','Don’t play a reaction into it. The first one gives you a Bloodrot Pox and banishes the top of your deck.'],['Surgical Extraction','Its contract wants blue cards and this list has none, so it never pays him.']],
+ [['Inertia','If Ponder and Inertia are both waiting, resolve Inertia first. Then you keep the card Ponder draws.'],['Mutually Assured Destruction','Don’t play a reaction card into it. The first one creates a Bloodrot Pox and banishes a card from each deck. Saving Grace counts; Boltyn’s ability doesn’t.'],['Surgical Extraction','Its contract wants blue cards and this list has none, so it never pays him.']],
  ['Blocking too much and falling behind in the race.','Giving up equipment for nothing in the first turns.'],
- ['Does Cataclysm fit a race that should end by turn 8? Edict stays out because Mortimer hands out so much Frailty. This version hasn’t been tested.','Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
+ ['Does Cataclysm earn its place? Edict stays out because Mortimer hands out so much Frailty. This version hasn’t been tested.','Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
  [['FourGoAgain on Mortimer (older, slower plan)','-66AqDS_-zA']]],
 Fang:[2,'Go first: 47% against 40% online.',
  ['Look for Suraya or Beacon in the opening hand. With one of them, build the Suraya turn. Without, race.','Charge and attack at once. The long game belongs to her.'],
@@ -520,9 +520,9 @@ Dorinthea:[1,'Little difference: 32% first and 37% second online, on a small sam
  [['Gravy Bones matchup video','JchIctSreyc']]],
 Riptide:[0,'Little difference: 52% first and 49% second.',
  ['Race. He has 38 life, not 40.','Lead with Exude. Most traps are defense reactions, so the lock turns them off.'],
- ['Use the least important attack first, to draw a trap out.','Think before you use Boltyn’s ability. It is a reaction, and three of the traps punish that.','Use the whole hand each turn, because of Inertia.'],
+ ['Use the least important attack first, to draw a trap out.','Boltyn’s ability is a reaction. Use it after the trap is down: three traps only see reactions used before they defend.','Use the whole hand each turn, because of Inertia.'],
  ['Every trap that triggers also deals 1 damage. Count that in when you’re both low.'],
- [['Bloodrot, Pendulum and Spike Pit Trap','Trigger if you’ve used a reaction on that link.'],['Buzzsaw, Inertia and Boulder Trap','Trigger on an attack above its base power.'],['Frailty, Collapsing and Tarpit Trap','Trigger on an attack with go again.']],
+ [['Bloodrot, Pendulum and Spike Pit Trap','Trigger if you used a reaction on that link before they defended.'],['Buzzsaw, Inertia and Boulder Trap','Trigger on an attack above its base power.'],['Frailty, Collapsing and Tarpit Trap','Trigger on an attack with go again.']],
  ['Putting everything on one attack: go again, extra power and a reaction all have a trap waiting.'],
  ['The whole plan is untested.'],[]],
 Betsy:[0,'Go first: 57% against 45% online, on a small sample.',
@@ -563,7 +563,7 @@ Levia:[0,'Go first by default.',
  ['Bringing Exude out of habit.'],
  ['She took first and second at Calling: Wakefield on 12 December. Is she still this good for Boltyn?'],[]],
 Katsu:[0,'Go first by default.',
- ['Block the first attack of the turn properly. The first hit lets Katsu discard a 0-cost card and fetch a combo card.'],
+ ['Stop the first attack action card from hitting. That lets Katsu discard a 0-cost card and fetch a combo card. A weapon hit doesn’t count.'],
  ['If the first one got through, break the chain before the third hit in a row. Mask of Momentum draws a card there.','Charge every turn, so Soulbond prevents 1.'],
  ['Attack hard on your own turns. Blocking well only buys time.'],
  [['Mask of Momentum','Draws on the third hit in a row.']],
@@ -611,13 +611,13 @@ Kayo:[0,'Go first by default.',
  [['6-power cards','They block Exude and break its lock, so it stays in the inventory.']],
  ['Bringing Exude out of habit.'],
  ['Which Kayo do you meet, and do the numbers still hold for that version?'],[]],
-Huntsman:[1,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
- ['Attack from the first turn. If he has to block, he can’t spend cards on disruption.'],
+Huntsman:[1,'Go first, with 66 cards. Going second, Soul Shield replaces Roaring Beam.',
+ ['Attack from the first turn. If he has to block, he can’t spend cards on disruption.','Bring 66 cards: 2 Exude, 2 Edict, 3 Saving Grace, 1 Cataclysm, 1 Steelhand, 1 Roaring Beam and 1 Take Flight. This is untested.'],
  ['Commit one Lumina at a time, so one answer doesn’t ruin the game.','Use the hand each turn, as against Mortimer.'],
  ['Finish early. Huntsman can run Boltyn out of cards in a long game, which makes him harder than Mortimer.'],
  [['Contract cards','Each one lets him look at the top of your deck and put it on the bottom.']],
  ['Waiting for a Suraya turn. It has worked, but it isn’t the plan.'],
- ['Edict of Steel now fills Command and Conquer’s old slot. Is one less way past defense reactions a problem?'],[]],
+ ['Does the 66-card plan hold up? It has not been tested yet.'],[]],
 Teklovossen:[0,'Go first. You’re racing a clock.',
  ['Attack from turn one, before the Evos are in place.'],
  ['Count the equipped Evos. Four is the number to beat.'],
@@ -775,7 +775,7 @@ $('when').innerHTML=[['Fang','Go for it when the opening hand has Suraya or Beac
 $('lanes').innerHTML=[['Raydn twice',[['Charge Banneret of Swordsmanship','Makes a Flurry token'],['Swing Raydn','Now at 3 power'],['Swing Raydn again','Flurry pays off']]],
 ['The V chain',[['Activate Ironsong Versus','Before V, so the chain holds'],['Play V, charging Light cards','+1 to every attack per card'],['Keep attacking','Don’t play Lumina unless Eirina is out']]],
 ['The Exude lock',[['Attack with Exude early','4 power, no reactions or instants'],['They block with equal power','The lock turns off'],['Charge on a later link','+1 can turn the lock back on']]],
-['The hidden blade',[['Attack with Raydn for 0','Looks harmless'],['Beacon, spending all soul','+1 power per soul banished'],['Roaring Beam charges itself','Raydn jumps by 3']]]].map(l=>`<div class="lane"><h3>${l[0]}</h3><div class="chain">${l[1].map(x=>`<div class="lk2">${x[0]}<small>${x[1]}</small></div>`).join('')}</div></div>`).join('');
+['The hidden blade',[['Attack with Raydn for 0','Looks harmless'],['Beacon, spending all soul','+1 power per soul banished'],['Play Roaring Beam on it','It resolves first and charges itself: Raydn +3']]]].map(l=>`<div class="lane"><h3>${l[0]}</h3><div class="chain">${l[1].map(x=>`<div class="lk2">${x[0]}<small>${x[1]}</small></div>`).join('')}</div></div>`).join('');
 const BQ=[['Most turns','Lumina Ascension'],['High soul','Battlefield Beacon'],['Tunic resource ready','V of the Vanguard'],['Low soul','A Banneret'],['Long game, especially Jarl','Spirit of Eirina']];
 $('bq').innerHTML=BQ.map((b,i)=>`<button id="bq${i}">${b[0]}</button>`).join('');
 const bq=i=>{st.bq=i;$('ba').textContent=BQ[i][1];BQ.forEach((_,j)=>pressed('bq'+j,j===i))};BQ.forEach((_,i)=>$('bq'+i).onclick=()=>bq(i));
@@ -785,7 +785,7 @@ const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;
 const one=(D,k,n)=>1-C(D-k,n)/C(D,n);
 // at least one Suraya (3) and at least two of Suraya + Beacon (3)
 const sur=(D,n)=>{let p=0;for(let s=1;s<=3;s++)for(let b=0;b<=3;b++)if(s+b>1)p+=C(3,s)*C(3,b)*C(D-6,n-s-b);return p/C(D,n)};
-const PR=[['tf','Tunic outlet: 3 V, 1 Take Flight',4,18,60],['v','Tunic outlet: 3 V only',3,18,60],['ch','Charger in the opening hand',25,4,60],['j','Charger against Jarl',25,4,66],['su','Both Suraya pieces',0,12,60],['ex','An Exude',3,12,60]];
+const PR=[['tf','Tunic outlet: 3 V, 1 Take Flight',4,18,60],['v','Tunic outlet: 3 V only',3,18,60],['ch','Charger in the opening hand',24,4,60],['j','Charger against Jarl',25,4,66],['su','Both Suraya pieces',0,12,60],['ex','An Exude',3,12,60]];
 $('pre').innerHTML=PR.map(p=>`<button id="o-${p[0]}">${p[1]}</button>`).join('');
 PR.forEach(p=>$('o-'+p[0]).onclick=()=>{st.kind=p[0];if(p[2])$('k').value=p[2];$('n').value=p[3];st.deck=p[4];odds()});
 const pr=n=>st.kind==='su'?sur(st.deck,n):one(st.deck,+$('k').value,n);
