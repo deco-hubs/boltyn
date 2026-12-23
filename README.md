@@ -6,6 +6,8 @@ An interactive matchup guide for Ser Boltyn, Breaker of Dawn in Flesh and Blood,
 
 Add a hero to the link to open that matchup, for example https://deco-hubs.github.io/boltyn/#vs-jarl
 
+**Decklist: https://deco-hubs.github.io/boltyn/#deck**
+
 ## Matchup notes and reports
 
 The Matchup notes tab has a gameplan for each of the 20 heroes: https://deco-hubs.github.io/boltyn/#notes-jarl

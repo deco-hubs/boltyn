@@ -98,6 +98,11 @@ html{scroll-padding-top:82px}
 .btn{display:inline-block;font-weight:700;text-decoration:none;background:var(--key);color:var(--onkey);border-radius:8px;padding:11px 16px}
 .rep{border-top:1px solid var(--line);padding:16px 0}.rt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}.rep.lost>b{color:var(--bad)}
 @media(max-width:860px){.nwrap{grid-template-columns:minmax(0,1fr)}.nside{position:static;max-height:none}#nlist{display:none}#nsel{display:block}#np{grid-template-columns:minmax(0,1fr)}#nf>div,#nw>div{grid-template-columns:minmax(0,1fr)}}
+#deck{display:none}.tabdeck #deck{display:block}.tabdeck .hero,.tabdeck main{display:none}
+#dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px;align-items:start}#dl h2{font-size:28px;border-top:5px solid var(--c);padding-top:12px}
+#dl ul{list-style:none;margin:10px 0 0;padding:0}#dl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.25}#dl li b{width:18px;flex:none}#dl li::after{content:attr(data-c);margin-left:auto;color:var(--soft);font-size:15px}
+@media(max-width:980px){#dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){#tabs button{padding:8px 10px}}
 /* armory */
 #armory{background:#170f55;color:#fff;--ink:#fff;--soft:#c4bdf0;--line:#3d3290;--key:#ffcb2e;--onkey:#1a1446;--bad:#ff7a70}
 #armory select{background:#231a70}
@@ -132,13 +137,13 @@ html{scroll-padding-top:82px}
 @media(max-width:560px){.it{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;font-size:14px;padding:6px 4px;gap:3px}.it svg{width:46px;height:46px}.gear{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div id="tabs"><button id="t1" aria-pressed="true">Overview</button><button id="t2" aria-pressed="false">Matchup notes</button></div>
+<div id="tabs"><button id="t1" aria-pressed="true">Overview</button><button id="t2" aria-pressed="false">Matchup notes</button><button id="t3" aria-pressed="false">Decklist</button></div>
 <header class="band sun hero">
  <div>
   <h1>Four of 20 heroes hold Boltyn under 45%</h1>
   <p>Each ray is one hero. The longer it is, the more often Boltyn wins. Jarl, Dorinthea, Fang and Huntsman are the hard ones, and the average is <b id="avg"></b>. Tap a ray to point Raydn at it.</p>
   <div class="pick" aria-live="polite"><h3 id="pn"></h3><div id="pp"></div><div class="nums" id="pv"></div><p class="sm" id="ps"></p>
-  <p><button class="go" id="toplan">See the plan</button> <button id="toarm">Dress Boltyn</button></p></div>
+  <p><button class="go" id="toplan">See the plan</button> <button id="todeck">See the decklist</button> <button id="toarm">Dress Boltyn</button></p></div>
   <nav aria-label="Sections"><a href="#plan">Matchup planner</a><a href="#armory">Dress Boltyn</a><a href="#turn">Turn order</a><a href="#suraya">Suraya turn</a><a href="#chains">Chains</a><a href="#odds">Draw odds</a><a href="#room">Pick a deck</a></nav>
  </div>
  <div>
@@ -216,6 +221,8 @@ html{scroll-padding-top:82px}
  <label for="xt">What decided it?</label><textarea id="xt" rows="5" maxlength="1500" placeholder="The cards that mattered, what you’d do differently"></textarea>
  <p><button class="go">Continue to GitHub</button></p><p class="sm" id="xe" role="status"></p></form>
  <p id="xs" role="status"></p><div id="xr"></div><p class="sm" id="xm"><button type="button" id="xa">Check for new reports</button> <a id="xg">All reports on GitHub</a></p></div></div></div></section>
+<section class="band" id="deck"><h1>Ser Boltyn, 80 cards</h1><p>55 core cards you always start with, 14 inventory cards to swap in, and 11 weapon and equipment cards.</p>
+<div class="row" style="margin-top:16px"><button class="go" id="dcopy">Copy decklist</button><!--FAB--><button id="dplan">What to bring in per matchup</button></div><div id="dl"></div></section>
 
 <footer class="band sun" style="padding-block:28px"><p class="sm" style="max-width:90ch;margin:0">By FourGoAgain. Win rates come from <a href="https://fablazing.com/hero/matchups/ser-boltyn-breaker-of-dawn">Fablazing</a> (online, 30 days to 23 December 2026) and <a href="https://fab-results.net">fab-results.net</a> (paper). The combined rate weighs paper more as the sample grows. Ira’s rates blend both for all builds, Hala’s are online only, and Ira against Huntsman is paper only (24 matches). Many games predate the 7 December bans, so Dorinthea may be easier than shown. A fan project, not affiliated with Legend Story Studios.</p></footer>
 <dialog id="dlg" aria-label="Matchup card"><div class="row" style="justify-content:space-between"><h3 id="dh"></h3><button id="dx">Close</button></div><img id="di" alt=""><div class="row"><button class="go" id="ds" hidden>Save image</button><span class="sm" id="dn"></span></div></dialog>
@@ -617,13 +624,23 @@ if(PUB){$('xf').hidden=false;$('xo').hidden=true;$('xg').href=`https://github.co
   const u=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[${M[st.sel].n}] ${r}${r!=='Tip'&&g?', going '+g:''}`)}&body=${encodeURIComponent(t)}`;window.open(u,'_blank','noopener');$('xe').textContent='GitHub opened in a new tab. Press Create there to post it. It shows up here within a couple of minutes.'};
  $('xres').onchange=()=>$('xgw').hidden=$('xres').value==='Tip';$('xa').onclick=()=>load(true)}
 // ---- tabs
-function tab(n){const was=document.body.classList.contains('nt');document.body.classList.toggle('nt',n);pressed('t1',!n);pressed('t2',n);if(n)load();if(was!==n)scrollTo({top:0,behavior:'instant'})}
-const route=()=>{const m=/^#notes(?:-(.+))?$/.exec(location.hash);tab(!!m);if(!m)return false;const i=M.findIndex(h=>nslug(h)===m[1]);if(i>=0&&i!==st.sel)pick(i);return true};
+let cur=0;function tab(n){const was=cur;cur=n;document.body.classList.toggle('nt',n===1);document.body.classList.toggle('tabdeck',n===2);for(let i=0;i<3;i++)pressed('t'+(i+1),n===i);if(n===1)load();if(was!==n)scrollTo({top:0,behavior:'instant'})}
+const route=()=>{if(location.hash==='#deck'){tab(2);return true}const m=/^#notes(?:-(.+))?$/.exec(location.hash);tab(m?1:0);if(!m)return false;const i=M.findIndex(h=>nslug(h)===m[1]);if(i>=0&&i!==st.sel)pick(i);return true};
 const toNotes=()=>{location.hash='notes-'+nslug(M[st.sel])};
-$('t2').onclick=$('full').onclick=toNotes;$('t1').onclick=()=>{location.hash=slug(M[st.sel]);tab(false);scrollTo({top:0,behavior:'instant'})};
+$('t2').onclick=$('full').onclick=toNotes;$('t1').onclick=()=>{location.hash=slug(M[st.sel]);tab(0);scrollTo({top:0,behavior:'instant'})};
 const choose=i=>{pick(i);try{location.replace('#notes-'+nslug(M[i]))}catch{}};
 $('nlist').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};$('nsel').onchange=e=>choose(+e.target.value);
-$('nplan').onclick=()=>{location.hash=slug(M[st.sel]);tab(false);$('plan').scrollIntoView({behavior:'instant'})};
+$('nplan').onclick=()=>{location.hash=slug(M[st.sel]);tab(0);$('plan').scrollIntoView({behavior:'instant'})};
+
+// ---- decklist tab
+const CORE={r:[[3,'Beaming Bravado'],[3,'Bolt of Courage'],[3,'Bravery of the Blade'],[3,'Duty Bound Blitz'],[3,'Light the Way'],[2,'Beckoning Light'],[1,'Spirit of War']],
+ y:[[3,'Banneret of Swordsmanship'],[3,'Beacon of Victory'],[3,'Beaming Bravado'],[3,'Blessing of Aegis'],[3,'Blessing of Bellona'],[3,'Blessing of Suraya'],[3,'Bolt of Courage'],[3,'Duty Bound Blitz'],[3,'Lumina Ascension'],[3,'V of the Vanguard'],[2,'Banneret of Gallantry'],[2,'Battlefield Beacon'],[2,'Roaring Beam'],[1,'Spirit of Eirina']]};
+const EQ=['Raydn, Duskbane','Helm of Halo’s Grace','Kabuto of Imperial Authority','Warband of Bellona','Fyendal’s Spring Tunic','Soulbond Resolve','Ironsong Versus','Solforge Gauntlet','Pillar of Unity','Snapdragon Scalers','Warpath of Winged Grace'];
+{const CN={r:'red',y:'yellow'},sum=x=>x.reduce((a,b)=>a+b[0],0),inv=INV.map(x=>[x[2],x[0],x[1]]);
+$('dl').innerHTML=[['Core, red',R.r,CORE.r],['Core, yellow',R.y,CORE.y],['Inventory','var(--key)',inv],['Weapon and equipment','var(--soft)',EQ.map(n=>[1,n])]].map(([t,c,l])=>`<div style="--c:${c}"><h2>${t} (${sum(l)})</h2><ul>${l.map(([k,n,x])=>`<li data-c="${x?CN[x]:''}"><b>${k}</b><span>${n}</span></li>`).join('')}</ul></div>`).join('');
+$('dcopy').onclick=async()=>{const all={};for(const[k,n,c]of[...CORE.r.map(x=>[...x,'r']),...CORE.y.map(x=>[...x,'y']),...inv]){const q=`${n} (${CN[c]})`;all[q]=(all[q]||0)+k}
+ const t=`Name: Boltyn vs the field\nHero: Ser Boltyn, Breaker of Dawn\nFormat: Classic Constructed\n\nArena cards\n${EQ.map(n=>'1x '+n).join('\n')}\n\nDeck cards\n${Object.entries(all).map(([n,k])=>`${k}x ${n}`).join('\n')}`.replace(/’/g,"'"),b=$('dcopy');try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy decklist',1600)}}
+$('dplan').onclick=()=>{location.hash=slug(M[st.sel]);tab(0);$('plan').scrollIntoView({behavior:'instant'})};$('t3').onclick=$('todeck').onclick=()=>{location.hash='deck'};
 
 // ---- turn order
 {const x=v=>(v-20)/60*100;$('dum').innerHTML=M.filter(h=>h.fs).sort((a,b)=>(b.fs[0]-b.fs[1])-(a.fs[0]-a.fs[1])).map(h=>{const[a,b]=h.fs,lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="dum" data-t="${h.n}: ${a}% first, ${b}% second"><b>${h.n==='Boltyn'?'Mirror':h.n}</b><div class="track"><i class="lk" style="--c:var(--ink);left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><i class="dot" style="--c:var(--b);left:${x(a)}%"></i><i class="dot sq" style="--c:var(--i);left:${x(b)}%"></i><span class="lb" style="right:${100-x(lo)}%;margin-right:13px">${lo}</span><span class="lb" style="left:${x(hi)}%;margin-left:13px">${hi}</span></div></div>`}).join('')+'<p class="sm soft" style="text-align:center;padding-left:104px">Win %, dashed line is 50</p>'}
