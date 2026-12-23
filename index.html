@@ -215,7 +215,7 @@ html{scroll-padding-top:82px}
 <section class="band" id="odds"><h2>How often you’ll have it</h2><div class="row" id="pre" style="margin-top:16px"></div>
  <div class="two wide"><div><svg class="plot" id="curve" role="img" aria-label="Chance by cards seen"></svg></div>
  <div><span class="big" id="op"></span><p id="ow" style="margin-top:4px"></p><div id="kbox"><label for="k">Copies in the deck <output id="ko"></output></label><input type="range" id="k" min="1" max="30" value="4"></div>
- <label for="n">Cards seen <output id="no"></output></label><input type="range" id="n" min="4" max="30" value="18"><div class="row" style="margin-top:8px"><button id="d60">60 cards</button><button id="d69">69 cards</button></div></div></div></section>
+ <label for="n">Cards seen <output id="no"></output></label><input type="range" id="n" min="4" max="30" value="18"><div class="row" style="margin-top:8px"><button id="d60">60 cards</button><button id="d66">66 cards</button></div></div></div></section>
 
 <section class="band pan" id="room"><h2>Which deck for your room?</h2>
  <p>Set how many of each hero you expect, and see whether Boltyn, Ira or Hala gains. It opens on one of each.</p>
@@ -260,10 +260,10 @@ html{scroll-padding-top:82px}
 const $=i=>document.getElementById(i),R={r:'var(--red)',y:'var(--yel)'};
 // name, players, paper, online, paper matches (if known), plan, wear, tips, first/second, Ira, Hala
 const INV=[['Exude Confidence','r',3,'ex'],['Edict of Steel','r',2,'ed'],['Saving Grace','y',3,'sg'],['Roaring Beam','y',1,'rb'],['Take Flight','r',1,'tf'],['Courageous Steelhand','r',1,'st'],['Celestial Cataclysm','y',2,'ce'],['Soul Shield','y',1,'ss']];
-const P={all:[{ex:3,ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],mort:[{ex:3,ce:1,rb:1,tf:1},'bolt','b'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
+const P={jarl:[{ed:2,sg:3,rb:1,tf:1,st:1,ce:2,ss:1},0,0],trap:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],race:[{ed:1,ex:2,st:1,rb:1,tf:1},'bolt','b'],grace:[{ed:2,sg:2,rb:1},0,'g'],mort:[{ex:3,ce:1,rb:1,tf:1},'bolt','b'],gravy:[{ex:3,ed:2,st:1,rb:1,tf:1},0,'x'],fang:[{ex:3,ed:1,rb:1,tf:1},'bolt','b'],dori:[{ex:2,sg:3,ss:1},'beck',0],valda:[{ed:2,sg:2,ss:1,rb:1},'bolt','g'],zyg:[{ed:1,ex:1,st:1,ce:1,rb:1,tf:1},'bolt','b']};
 const H='Halo’s Grace',K='Kabuto',W='Warband',T='Fyendal’s Spring Tunic',S='Soulbond Resolve',V='Ironsong Versus',G='Solforge Gauntlet',X='Warpath',L='Pillar of Unity',N='Snapdragon';
 const M=[
-['Jarl',[0],29,39,167,'all',[W,S,V,L],['Work out early whether he is aggressive or fatigue. Swap Soulbond for Tunic against fatigue.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Fetch Spirit of Eirina with Beacon. These games are long.'],,60,45],
+['Jarl',[0],29,39,167,'jarl',[W,T,V,L],['Aim to win around turns 10 to 16. Don’t plan to outlast him.','Keep equipment on: Ice cards put Frostbites in empty zones.','Lead with your least important card under Frostbite.','Hold a Saving Grace in arsenal for dominated attacks.','Leave Exude out: a Guardian attack with 4 or more power switches it off.'],,60,45],
 ['Mortimer',[0],59,46,22,'mort',[H,T,V,X],['Race, and try to win by turn 8.','Use the whole hand each turn, because Inertia puts the rest on the bottom.','Attack from hand, not arsenal. Frailty weakens arsenal and weapon attacks.','Get go again from Boltyn’s ability after blocks, to dodge Frailty Trap.'],,51,33,2],
 ['Fang',[0],41,44,184,'fang',[H,T,V,X],['Race. Fealty tokens win her the long game.','With Suraya or Beacon in the opening hand, build the Suraya turn instead.','Spend equipment early to keep attacking.','Expect Kabuto: 78% of Fang decks play it.'],[47,40],32,27],
 ['Dorinthea',[0],30,34,74,'dori',[K,S,V,X],['Stop Dawnblade growing: fully block the first swing.','Save Kabuto for a Steelblade Supremacy turn.','Block with equipment or from arsenal, not from hand.','Play key cards before swinging Raydn.'],[32,37],38,45],
@@ -437,15 +437,15 @@ const ITEMS=[[H,0,'Extra cards',2,1,'Halo’s Grace blocks 2, and charging a yel
 const it=n=>ITEMS.find(x=>x[0]===n);
 $('rack').innerHTML=SLOT.map((s,i)=>`<h3>${s}</h3><div class="rw">${ITEMS.filter(x=>x[1]===i).map(x=>`<button class="it" data-n="${x[0]}" data-t="${x[5]}"><svg viewBox="${CROP[i]}" aria-hidden="true">${ART[x[0]].b+ART[x[0]].f}</svg><span>${x[0].replace('Fyendal’s Spring ','').replace(' Resolve','').replace('Ironsong ','').replace(' Gauntlet','').replace(' of Unity','')}</span></button>`).join('')}</div>`).join('');
 // why the plan wears a piece against a hero, where the guide gives a reason
-const WHY={'Gravy Bones':{[N]:'it gets past Fearless Confrontation'},Boltyn:{[N]:'it beats Stonewall Gauntlet',[K]:'it cancels the Lumina turn',[S]:'this is a race'},Oscilio:{[N]:'it gets past Stonewall Gauntlet',[G]:'his damage is arcane'},Vynnset:{[G]:'it pays against Runechants'},Dorinthea:{[K]:'it stops a Steelblade Supremacy turn'},Zyggy:{[K]:'it stops aura attacks'},Jarl:{[W]:'an empty head slot invites a Frostbite',[L]:'it keeps Frostbite out',[S]:'it’s the pick against his aggressive build'},Valda:{[W]:'Halo’s Grace draws cards, and draws feed Seismic Surge'},Aurora:{[S]:'this is a pure race'},Katsu:{}};
-const NAME={[[H,T,V,X]]:['The all-round race set','The most common setup in the plans.'],[[H,S,V,X]]:['The aggro set','For short races, where Tunic is too slow.'],[[W,T,V,L]]:['The fatigue set','Good for long games. It keeps slots filled and has Tunic for late turns.'],[[W,S,V,L]]:['The anti-Frostbite set','For the aggressive Jarl build.'],[[K,S,V,X]]:['The sword stopper','Kabuto shuts off a weapon turn, and Soulbond softens the rest.'],[[K,S,V,N]]:['The mirror set','For beating another Boltyn.'],[[K,T,V,X]]:['The aura stopper','Kabuto for aura attacks, Tunic for a longer game.'],[[H,T,G,X]]:['The Runechant set','Arcane Barrier 1 from Solforge.'],[[H,T,G,N]]:['The wizard set','Arcane Barrier 1, and Snapdragon against Stonewall.'],[[H,T,V,N]]:['The pirate set','Race gear with Snapdragon for Fearless Confrontation.']};
+const WHY={'Gravy Bones':{[N]:'it gets past Fearless Confrontation'},Boltyn:{[N]:'it beats Stonewall Gauntlet',[K]:'it cancels the Lumina turn',[S]:'this is a race'},Oscilio:{[N]:'it gets past Stonewall Gauntlet',[G]:'his damage is arcane'},Vynnset:{[G]:'it pays against Runechants'},Dorinthea:{[K]:'it stops a Steelblade Supremacy turn'},Zyggy:{[K]:'it stops aura attacks'},Jarl:{[W]:'an empty head slot invites a Frostbite',[L]:'it keeps Frostbite out',[T]:'it pays off as the game goes on'},Valda:{[W]:'Halo’s Grace draws cards, and draws feed Seismic Surge'},Aurora:{[S]:'this is a pure race'},Katsu:{}};
+const NAME={[[H,T,V,X]]:['The all-round race set','The most common setup in the plans.'],[[H,S,V,X]]:['The aggro set','For short races, where Tunic is too slow.'],[[W,T,V,L]]:['The Frostbite set','It keeps slots filled and has Tunic for later turns.'],[[K,S,V,X]]:['The sword stopper','Kabuto shuts off a weapon turn, and Soulbond softens the rest.'],[[K,S,V,N]]:['The mirror set','For beating another Boltyn.'],[[K,T,V,X]]:['The aura stopper','Kabuto for aura attacks, Tunic for a longer game.'],[[H,T,G,X]]:['The Runechant set','Arcane Barrier 1 from Solforge.'],[[H,T,G,N]]:['The wizard set','Arcane Barrier 1, and Snapdragon against Stonewall.'],[[H,T,V,N]]:['The pirate set','Race gear with Snapdragon for Fearless Confrontation.']};
 const EMPTY=['IS IT WINDY, OR AM I MISSING A HELMET?','I CAN’T FIGHT IN MY PYJAMAS!','MY HANDS ARE COLD. ARMS, PLEASE!','WHERE ARE MY BOOTS?'];
-const alt=h=>h.n==='Jarl'?[h.wear,[W,T,V,L]]:[h.wear],diff=(a,b)=>a.filter((x,i)=>x!==b[i]).length,foe=h=>h.n==='Boltyn'?'MYSELF':h.n==='Gravy Bones'?'GRAVY':h.n.toUpperCase();
+const alt=h=>[h.wear],diff=(a,b)=>a.filter((x,i)=>x!==b[i]).length,foe=h=>h.n==='Boltyn'?'MYSELF':h.n==='Gravy Bones'?'GRAVY':h.n.toUpperCase();
 const short=n=>n.replace('Fyendal’s Spring ','').replace(' Resolve','').replace('Ironsong ','').replace(' Gauntlet','').replace(' of Unity','');
 let voice=false,wasReady='';
 function judge(g,h){const e=g.findIndex(x=>!x);if(e>=0)return{ready:false,mood:'sad',say:g.every(x=>!x)?`${foe(h)} IS COMING AND I’M IN MY PYJAMAS!`:EMPTY[e]};
  const sets=alt(h),best=[...sets].sort((a,b)=>diff(a,g)-diff(b,g))[0],n=diff(best,g);
- if(!n)return{ready:true,mood:'yell',say:h.n==='Jarl'&&g[1]===T?'NOW I AM READY TO OUTLAST JARL!':`NOW I AM READY TO BEAT ${foe(h)}!`};
+ if(!n)return{ready:true,mood:'yell',say:`NOW I AM READY TO BEAT ${foe(h)}!`};
  const i=best.findIndex((x,j)=>x!==g[j]),why=WHY[h.n]?.[best[i]],who=h.n==='Boltyn'?'the mirror':h.n;
  return{ready:false,mood:n>2?'sad':'calm',say:n===1?`So close! Swap ${short(g[i])} for ${short(best[i])}${why?': '+why:''}.`:n===2?`Not quite right for ${who}. Try ${best.filter((x,j)=>x!==g[j]).map(short).join(' and ')}.`:`Against ${who}? In this? Start with ${short(best[i])}${why?', because '+why:''}.`}}
 function sparks(big){if(RM.matches)return;const hl=$('hall');for(let i=0;i<(big?34:12);i++){const s=document.createElement('i'),a=Math.random()*6.3,d=(big?120:60)+Math.random()*(big?190:60);s.className='spk';s.style.cssText=`left:46%;top:${big?55:60}%;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${Math.random()*.15}s`;hl.append(s);setTimeout(()=>s.remove(),1100)}}
@@ -456,7 +456,7 @@ function gear(fresh=-1){const h=M[st.sel],g=st.gear,j=judge(g,h),hl=$('hall');
  if(fresh>=0)sparks(j.ready);const key=j.ready?st.sel+g.join():'';
  if(voice&&fresh>=0&&(j.ready?key!==wasReady:true)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(j.say.toLowerCase());u.lang='en-GB';u.pitch=j.ready?.7:.95;u.rate=j.ready?.95:1.1;speechSynthesis.speak(u)}wasReady=key;
  $('foe').value=st.sel;document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-pressed',g.includes(b.dataset.n)));
- const on=g.filter(Boolean).map(it),full=on.length===4,nm=NAME[g],fits=M.flatMap(m=>alt(m).map((w,k)=>[m.n==='Boltyn'?'the mirror':m.n+(m.n==='Jarl'?(k?' (fatigue)':' (aggressive)'):''),w])),mine=fits.filter(f=>!diff(f[1],g)).map(f=>f[0]);
+ const on=g.filter(Boolean).map(it),full=on.length===4,nm=NAME[g],fits=M.flatMap(m=>alt(m).map((w,k)=>[m.n==='Boltyn'?'the mirror':m.n,w])),mine=fits.filter(f=>!diff(f[1],g)).map(f=>f[0]);
  const near=full&&!mine.length?[...fits].sort((a,b)=>diff(a[1],g)-diff(b[1],g))[0]:null;
  $('vd').innerHTML=`<h3>${!on.length?'Undressed':!full?'Half dressed':nm?nm[0]:g[1]===S?'Homebrew: short race':'Homebrew: longer game'}</h3><p>${!full?`Still missing: ${SLOT.filter((_,i)=>!g[i]).join(', ').toLowerCase()}.`:nm?nm[1]:'No saved plan wears this combination, so it’s untested.'}</p>`+
  (mine.length?`<p><b>In the plan against:</b> ${mine.join(', ')}.</p>`:near?`<p><b>Closest plan:</b> ${near[0]}, with ${near[1].filter((x,i)=>x!==g[i]).map(short).join(' and ')}.</p>`:'')+
@@ -480,12 +480,12 @@ $('rack').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b||dr
 const YT='https://www.youtube.com/watch?v=';
 const NOTES={
 Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
- ['Find out which Jarl this is. The aggressive one swings early; the fatigue one blocks, plays auras and lets you run out of cards.','Against the fatigue build, Tunic is better than Soulbond. You choose equipment before you see any cards, so find out what the Jarls near you play.','Keep the equipment on. An Ice card only makes a Frostbite in an empty equipment slot.'],
- ['Don’t trade cards one for one with the fatigue build. Build soul and wait for a turn that matters.','Under Frostbite, play your least important card first. Any card or ability you use destroys the token.','Fetch Spirit of Eirina with Beacon, not V. In a long game, a Lumina at instant speed is worth more.','Beckoning Light puts attacks back on the deck, which is how you outlast him.'],
+ ['Bring 66 cards: everything in the inventory except the 3 Exude Confidence. This is untested.','Wear Warband, Tunic, Versus and Pillar against every Jarl, first or second.','Keep the equipment on. An Ice card only makes a Frostbite in an empty equipment slot.'],
+ ['Aim to win around turns 10 to 16. Don’t plan to outlast him. Build soul and wait for a turn that matters.','Under Frostbite, play your least important card first. Any card or ability you use destroys the token.','Fetch Spirit of Eirina with Beacon, not V. In a long game, a Lumina at instant speed is worth more.','If the game does run long, Beckoning Light puts attacks back on the deck.'],
  ['Win with a few big turns: Lumina, V or Celestial Cataclysm. Each Cataclysm costs three cards from soul, so plan for one at a time.','Charge a Cataclysm you can’t use yet. It is a yellow Light card, so it counts for V too.','Lead with Raydn, or keep a resource floating, so Crown of Frozen Thoughts doesn’t stop the turn.'],
- [['Oaken Old','Fused, it has 9 power and dominate, and a hit costs you two cards from hand. Save Soul Shield for it.'],['Tear Asunder','Gives his next Guardian attack dominate and a two-card discard. Keep a Saving Grace in arsenal.'],['Peaceful Sanctuary','Nobody can create aura tokens until his next action phase, so no Courage and no Ponder. Players rate Exude as essential here, largely because of this card.'],['Crown of Frozen Thoughts','Freezes you until his next turn when it blocks. Raydn is a good bait.']],
+ [['Oaken Old','Fused, it has 9 power and dominate, and a hit costs you two cards from hand. Save Soul Shield for it.'],['Tear Asunder','Gives his next Guardian attack dominate and a two-card discard. Keep a Saving Grace in arsenal.'],['Peaceful Sanctuary','Nobody can create aura tokens until his next action phase, so no Courage and no Ponder. Exude stays out of the plan. Bring it back if the Jarls near you run this card.'],['Crown of Frozen Thoughts','Freezes you until his next turn when it blocks. Raydn is a good bait.']],
  ['Breaking equipment early and filling your side with Frostbites.','Planning a Suraya turn against a fast build.'],
- ['Does Snapdragon earn its place, saved for the V turn to get past Crown?','Would a 60-card version do better against the aggressive build?'],
+ ['Does Snapdragon earn its place, saved for the V turn to get past Crown?','Does the 66-card plan hold up? It has not been tested yet.'],
  [['FourGoAgain on Jarl','PRcoXcrQjiQ'],['Jarl matchup video','0Cl4_GDn7JQ'],['Soul Shield against Jarl','TX9ZEuLKNyk']]],
 Mortimer:[2,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
  ['Attack from the first turn. The aim is to win by turn 8, before his diseases wear you down.','Block with equipment and spare cards only.'],
@@ -531,7 +531,7 @@ Betsy:[0,'Go first: 57% against 45% online, on a small sample.',
  ['Open the big turn with Exude, to keep Staunch Response out of it.'],
  [['Staunch Response','The red one blocks 7, or 10 if she pays four more.'],['Pile Driver','Swings for 6 and wagers a Gold.']],
  ['Counting on two action cards to block, when overpower only allows one.'],
- ['The plan is untested.','If she turns out to be pure fatigue, do all 14 inventory cards work better, as against Jarl?'],[]],
+ ['The plan is untested.','If she turns out to be pure fatigue, does the 66-card Jarl plan work better?'],[]],
 Vynnset:[1,'Go first. It matters a lot: 52% against 38% online.',
  ['Race hard from turn one, before Runechants build up.','Wear Solforge. Arcane Barrier 1 lets you pay 1 to prevent 1 Runechant damage.'],
  ['Use hand and arsenal before you pass. If you lose life on her turn, the Widespread attacks banish what you kept.','Collect chargers for V while you keep attacking.'],
@@ -785,20 +785,20 @@ const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;
 const one=(D,k,n)=>1-C(D-k,n)/C(D,n);
 // at least one Suraya (3) and at least two of Suraya + Beacon (3)
 const sur=(D,n)=>{let p=0;for(let s=1;s<=3;s++)for(let b=0;b<=3;b++)if(s+b>1)p+=C(3,s)*C(3,b)*C(D-6,n-s-b);return p/C(D,n)};
-const PR=[['tf','Tunic outlet: 3 V, 1 Take Flight',4,18,60],['v','Tunic outlet: 3 V only',3,18,60],['ch','Charger in the opening hand',25,4,60],['j','Charger against Jarl',25,4,69],['su','Both Suraya pieces',0,12,60],['ex','An Exude',3,12,60]];
+const PR=[['tf','Tunic outlet: 3 V, 1 Take Flight',4,18,60],['v','Tunic outlet: 3 V only',3,18,60],['ch','Charger in the opening hand',25,4,60],['j','Charger against Jarl',25,4,66],['su','Both Suraya pieces',0,12,60],['ex','An Exude',3,12,60]];
 $('pre').innerHTML=PR.map(p=>`<button id="o-${p[0]}">${p[1]}</button>`).join('');
 PR.forEach(p=>$('o-'+p[0]).onclick=()=>{st.kind=p[0];if(p[2])$('k').value=p[2];$('n').value=p[3];st.deck=p[4];odds()});
 const pr=n=>st.kind==='su'?sur(st.deck,n):one(st.deck,+$('k').value,n);
 let pts;
 function odds(){const n=+$('n').value,k=+$('k').value,s=$('curve'),w=s.clientWidth||600,h=300,l=44,b=34,x=v=>l+(v-4)/26*(w-l-14),y=v=>12+(1-v)*(h-b-12);
- PR.forEach(p=>pressed('o-'+p[0],p[0]===st.kind));pressed('d60',st.deck===60);pressed('d69',st.deck===69);$('kbox').hidden=st.kind==='su';
+ PR.forEach(p=>pressed('o-'+p[0],p[0]===st.kind));pressed('d60',st.deck===60);pressed('d66',st.deck===66);$('kbox').hidden=st.kind==='su';
  $('ko').textContent=k;$('no').textContent=n;$('op').textContent=Math.round(pr(n)*100)+'%';
  $('ow').textContent=(st.kind==='su'?'to have two Surayas, or Suraya and Beacon,':`to see at least one of ${k===1?'1 copy':k+' copies'}`)+` in ${n} cards.`+(n>=16&&n<=20?' That is about turn 5.':n===4?' That is your opening hand.':'');
  const xs=Array.from({length:27},(_,i)=>i+4);pts={x,w,l};
  s.innerHTML=[0,.25,.5,.75,1].map(v=>`<path d="M${l} ${y(v)}H${w-14}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v*100}%</text>`).join('')+[4,10,15,20,25,30].map(v=>`<text x="${x(v)}" y="${h-18}" text-anchor="middle">${v}</text>`).join('')+`<path d="M${x(4)} ${y(0)}L${xs.map(v=>x(v)+' '+y(pr(v))).join('L')}L${x(30)} ${y(0)}Z" fill="var(--b)" opacity=".12"/><path d="M${xs.map(v=>x(v)+' '+y(pr(v))).join('L')}" fill="none" stroke="var(--b)" stroke-width="2.5"/><path d="M${x(n)} ${y(0)}V${y(pr(n))}" stroke="var(--ink)"/><circle cx="${x(n)}" cy="${y(pr(n))}" r="8" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${w-14}" y="${h}" text-anchor="end">Cards seen</text>`}
 $('curve').addEventListener('pointermove',e=>{const r=$('curve').getBoundingClientRect(),v=Math.max(4,Math.min(30,Math.round(4+(e.clientX-r.left-pts.l)/(pts.w-pts.l-14)*26)));show(e,`${v} cards: ${Math.round(pr(v)*100)}%`);e.stopPropagation()});
 $('curve').addEventListener('pointerleave',hide);
-$('n').oninput=odds;$('k').oninput=()=>{st.kind='x';odds()};$('d60').onclick=()=>{st.deck=60;odds()};$('d69').onclick=()=>{st.deck=69;odds()};
+$('n').oninput=odds;$('k').oninput=()=>{st.kind='x';odds()};$('d60').onclick=()=>{st.deck=60;odds()};$('d66').onclick=()=>{st.deck=66;odds()};
 let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{odds();drawMap();light?.kick()})});ro.observe($('curve'));
 
 // ---- room
