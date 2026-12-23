@@ -204,9 +204,10 @@ $('map').addEventListener('keydown',e=>{const g=e.target.closest('.g');if(g&&(e.
 // ---- living light: the same rays, drawn by a shader. The SVG rays stay as the fallback.
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const light=(()=>{const cv=$('gl'),g=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:true});if(!g)return null;
- const fs=`precision highp float;uniform vec2 S;uniform float T,N,A0,A1;uniform float V[32];
+ const fs=`precision highp float;uniform vec2 S;uniform float T,N,A0,A1;uniform float V[32],Q[32];
  float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float goalv(float k){float v=0.;for(int i=0;i<32;i++)if(abs(float(i)-k)<.5)v=Q[i];return v;}
  float val(float k){float v=0.;for(int i=0;i<32;i++)if(abs(float(i)-k)<.5)v=V[i];return v;}
  void main(){vec2 p=(gl_FragCoord.xy/S-.5)*600.;float r=length(p),deg=mod(degrees(atan(p.x,p.y))+360.,360.),st=360./N,k=floor(deg/st),d=abs(fract(deg/st)-.5);
  float r0=${r0}.,r1=${r1}.,v=val(k),tip=r0+(r1-r0)*v/${TOP}.,t=(r-r0)/max(tip-r0,1.);
@@ -214,7 +215,7 @@ const light=(()=>{const cv=$('gl'),g=cv.getContext('webgl',{premultipliedAlpha:f
  float core=smoothstep(-aa,aa,w-d)*step(0.,1.-t);
  float flow=n(vec2(k*7.+d*9.,r*.055-T*1.5))*.6+n(vec2(k*3.+d*22.,r*.13-T*2.6))*.4;
  vec3 gold=mix(vec3(1.,.70,.10),vec3(1.,.95,.72),clamp(flow*1.25-t*.35,0.,1.)),red=mix(vec3(.86,.12,.2),vec3(1.,.55,.42),clamp(flow*1.1-t*.2,0.,1.));
- float bad=step(v,44.999);vec3 c=mix(gold,red,bad);
+ float bad=step(goalv(k),44.999);vec3 c=mix(gold,red,bad);
  vec3 bg=mix(vec3(.17,.11,.46),vec3(.075,.045,.27),smoothstep(r0,r1,r));
  float halo=exp(-max(d-w,0.)*7.)*exp(-max(t-1.,0.)*6.)*(.22+.25*flow);
  float sun=exp(-(r-r0)*.035)*(.5+.1*sin(T*1.7));
@@ -228,11 +229,11 @@ const light=(()=>{const cv=$('gl'),g=cv.getContext('webgl',{premultipliedAlpha:f
  g.attachShader(pg,mk(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pg,mk(g.FRAGMENT_SHADER,fs));g.linkProgram(pg);
  if(!g.getProgramParameter(pg,g.LINK_STATUS))return null;g.useProgram(pg);
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pg,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
- const U=x=>g.getUniformLocation(pg,x),u={S:U('S'),T:U('T'),N:U('N'),A0:U('A0'),A1:U('A1'),V:U('V')};
+ const U=x=>g.getUniformLocation(pg,x),u={S:U('S'),T:U('T'),N:U('N'),A0:U('A0'),A1:U('A1'),V:U('V'),Q:U('Q')};
  const goal=()=>F.flatMap(h=>h.p.map(()=>h[st.src]));let cur=goal().map(()=>RM.matches?0:0),on=true,raf=0,last=0;
  const draw=now=>{raf=0;const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,1.5));if(w&&cv.width!==w)cv.width=cv.height=w;
-  const G=goal(),dt=Math.min(.05,(now-last)/1000||0);last=now;cur=cur.map((c,i)=>RM.matches?G[i]:c+(G[i]-c)*(1-Math.exp(-dt*4.5)));
-  g.viewport(0,0,cv.width,cv.height);g.uniform2f(u.S,cv.width,cv.height);g.uniform1f(u.T,RM.matches?8:now/1000%600);g.uniform1f(u.N,TOT);g.uniform1fv(u.V,new Float32Array(32).map((_,i)=>cur[i]||0));
+  const G=goal(),dt=last?Math.min(1,(now-last)/1000):0;last=now;cur=cur.map((c,i)=>RM.matches?G[i]:c+(G[i]-c)*(1-Math.exp(-dt*4.5)));
+  g.viewport(0,0,cv.width,cv.height);g.uniform2f(u.S,cv.width,cv.height);g.uniform1f(u.T,RM.matches?8:now/1000%600);g.uniform1f(u.N,TOT);g.uniform1fv(u.V,new Float32Array(32).map((_,i)=>cur[i]||0));g.uniform1fv(u.Q,new Float32Array(32).map((_,i)=>G[i]||0));
   const h=M[st.sel];g.uniform1f(u.A0,h.mid==null?-9:h.a0);g.uniform1f(u.A1,h.mid==null?-9:h.a0+h.p.length*A);g.drawArrays(g.TRIANGLES,0,3);if(on&&!RM.matches)kick()},kick=()=>{raf||=requestAnimationFrame(draw)};
  cv.addEventListener('webglcontextlost',()=>{$('wrap').classList.remove('gl');on=false});
  const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()});io.observe(cv);$('wrap').classList.add('gl');return{kick}})();
@@ -375,5 +376,5 @@ $('play').onclick=()=>{const d=DK[$('who').selectedIndex],bag=st.cnt.flatMap((c,
  $('day').innerHTML=o+`<div style="--c:var(--yel);--k:#1a1446;animation-delay:${n*140}ms">Final<small>${w}–${n-w}</small></div>`};
 
 const start=d=>{if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
-window.claude?.hot?.snapshot(()=>st);start({});if(fromHash())$('plan').scrollIntoView();window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
+window.claude?.hot?.snapshot(()=>st);start({});if(fromHash())$('plan').scrollIntoView({behavior:'instant'});window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
 }</script></body></html>
