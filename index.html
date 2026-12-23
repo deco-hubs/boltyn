@@ -83,6 +83,21 @@ svg.plot{width:100%;height:300px;display:block;margin-top:10px;touch-action:pan-
 dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink);width:min(560px,94vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#0b0730cc}dialog img{display:block;width:100%;border-radius:10px;margin:12px 0}
 @media(max-width:860px){.hero,.two,.wide{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
 @media(max-width:560px){.chain{flex-direction:column;gap:4px}.lk2,.lk2:first-child{clip-path:none;margin:0;padding:11px 14px;border-radius:8px}.fr{grid-template-columns:84px 112px minmax(0,1fr);gap:8px}.dum{grid-template-columns:84px minmax(0,1fr)}.mc{width:46px;height:64px}}
+#tabs{display:flex;gap:8px;padding:10px max(16px,calc((100vw - 1240px)/2),4vw);background:var(--bg);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
+html{scroll-padding-top:82px}
+#notes{display:none}.nt #notes{display:block}.nt .hero,.nt main{display:none}
+.nwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.nside{position:sticky;top:82px;max-height:calc(100dvh - 100px);overflow:auto}#nsel{display:none;width:100%}
+#nlist button{display:flex;justify-content:space-between;width:100%;border-color:transparent;text-align:left;font-variant-numeric:tabular-nums}#nlist button:hover{border-color:var(--line)}#nlist .lo{color:var(--bad)}#nlist button[aria-pressed=true]{border-color:var(--key)}#nlist button[aria-pressed=true] .lo{color:inherit}
+.nmain h2{margin-top:44px;font-size:32px}#nb{color:var(--soft)}
+#nf,#nw{margin:18px 0 0}#nf>div,#nw>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--line)}#nf dt,#nw dt{font-weight:700}#nf dd,#nw dd{margin:0;max-width:66ch}
+#np{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}#np>div{border-top:5px solid light-dark(#ffb400,#ffcb2e);padding-top:12px}
+.nl{margin:10px 0 0;padding-left:20px}.nl li{margin-bottom:9px;max-width:60ch}#nv h3{margin-top:28px}#nv a{display:inline-block;padding:6px 0}
+.exp{background:var(--panel);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:48px}.exp h2{margin-top:0}
+#xs{margin:18px 0}#xf select,#xf textarea{display:block;margin-top:6px;background:var(--bg)}#xf textarea{width:100%;font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;resize:vertical}
+.btn{display:inline-block;font-weight:700;text-decoration:none;background:var(--key);color:var(--onkey);border-radius:8px;padding:11px 16px}
+.rep{border-top:1px solid var(--line);padding:16px 0}.rt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}.rep.lost>b{color:var(--bad)}
+@media(max-width:860px){.nwrap{grid-template-columns:minmax(0,1fr)}.nside{position:static;max-height:none}#nlist{display:none}#nsel{display:block}#np{grid-template-columns:minmax(0,1fr)}#nf>div,#nw>div{grid-template-columns:minmax(0,1fr)}}
 /* armory */
 #armory{background:#170f55;color:#fff;--ink:#fff;--soft:#c4bdf0;--line:#3d3290;--key:#ffcb2e;--onkey:#1a1446;--bad:#ff7a70}
 #armory select{background:#231a70}
@@ -117,6 +132,7 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
 @media(max-width:560px){.it{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;font-size:14px;padding:6px 4px;gap:3px}.it svg{width:46px;height:46px}.gear{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
+<div id="tabs"><button id="t1" aria-pressed="true">Overview</button><button id="t2" aria-pressed="false">Matchup notes</button></div>
 <header class="band sun hero">
  <div>
   <h1>Four of 20 heroes hold Boltyn under 45%</h1>
@@ -140,7 +156,7 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
   <h3 id="ct"></h3><div class="ticks" id="ticks" role="img"></div>
   <div class="cards" id="inv"></div><div id="outs"></div></div>
  <div><h3>Wear</h3><div class="gear"><svg id="mini" viewBox="55 0 195 412" aria-hidden="true"></svg><dl id="wear"></dl></div><button id="try" style="margin-top:14px">Try this on Boltyn</button>
- <h3>Play</h3><ul class="tips" id="tips"></ul></div></div>
+ <h3>Play</h3><ul class="tips" id="tips"></ul><button id="full" style="margin-top:14px">Read the full notes</button></div></div>
 </section>
 
 <section class="band" id="armory"><h2>Dress Boltyn for the fight</h2>
@@ -186,6 +202,21 @@ dialog{border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(-
   <div class="row" style="margin-top:10px"><select id="who" aria-label="Deck"><option>Boltyn</option><option>Ira</option><option>Hala</option></select><select id="rds" aria-label="Rounds"><option value="5">5 rounds</option><option value="6" selected>6 rounds</option><option value="7">7 rounds</option><option value="8">8 rounds</option></select><button class="go" id="play">Play a day</button></div>
   <div id="day" aria-live="polite"></div><p class="sm" id="hw"></p><div class="hist" id="hist"></div></div></div></section>
 </main>
+<section class="band" id="notes"><div class="nwrap"><div class="nside"><select id="nsel" aria-label="Opponent"></select><div id="nlist"></div></div>
+ <div class="nmain"><h1 id="nt"></h1><p class="sm" id="nb"></p>
+ <dl id="nf"></dl><p><button id="nplan">Open in the planner</button></p>
+ <h2>Gameplan</h2><div id="np"></div>
+ <h2>Cards to respect</h2><dl id="nw"></dl>
+ <div class="two"><div><h3>Easy mistakes</h3><div id="nm"></div></div><div><h3>Still open</h3><div id="nq"></div></div></div>
+ <div id="nv"></div>
+ <div class="exp"><h2 id="xh"></h2>
+ <div id="xo"><p>Reports from other players are on the public page. You can read them and add your own there.</p><p><a class="btn" id="xl" target="_blank" rel="noopener">Open reports</a></p></div>
+ <form id="xf" hidden><p>Tell others what happened. You need a free GitHub account, and the post is public under your GitHub name, so leave your opponent’s name out.</p>
+ <div class="row" style="align-items:end"><label for="xres">Result<select id="xres"><option>Won</option><option>Lost</option><option value="Tip">Just a tip</option></select></label><label for="xgo" id="xgw">Turn order<select id="xgo"><option value="first">Went first</option><option value="second">Went second</option><option value="">Don’t remember</option></select></label></div>
+ <label for="xt">What decided it?</label><textarea id="xt" rows="5" maxlength="1500" placeholder="The cards that mattered, what you’d do differently"></textarea>
+ <p><button class="go">Continue to GitHub</button></p><p class="sm" id="xe" role="status"></p></form>
+ <p id="xs" role="status"></p><div id="xr"></div><p class="sm" id="xm"><button type="button" id="xa">Check for new reports</button> <a id="xg">All reports on GitHub</a></p></div></div></div></section>
+
 <footer class="band sun" style="padding-block:28px"><p class="sm" style="max-width:90ch;margin:0">By FourGoAgain. Win rates come from <a href="https://fablazing.com/hero/matchups/ser-boltyn-breaker-of-dawn">Fablazing</a> (online, 30 days to 23 December 2026) and <a href="https://fab-results.net">fab-results.net</a> (paper). The combined rate weighs paper more as the sample grows. Ira’s rates blend both for all builds, Hala’s are online only, and Ira against Huntsman is paper only (24 matches). Many games predate the 7 December bans, so Dorinthea may be easier than shown. A fan project, not affiliated with Legend Story Studios.</p></footer>
 <dialog id="dlg" aria-label="Matchup card"><div class="row" style="justify-content:space-between"><h3 id="dh"></h3><button id="dx">Close</button></div><img id="di" alt=""><div class="row"><button class="go" id="ds" hidden>Save image</button><span class="sm" id="dn"></span></div></dialog>
 <div id="tip" role="tooltip"></div>
@@ -297,7 +328,7 @@ function pick(i){st.sel=i;const h=M[i],q=plan(h);
  $('inv').innerHTML=INV.map(([nm,c,k,id])=>{const j=q.add[id]||0;return`<div class="card ${j?'in':'off'}" style="--c:${R[c]}"><span>${nm}</span><em>${j?(k===1?'In':`${j} of ${k} in`):'Stays out'}</em></div>`}).join('');
  $('outs').innerHTML=q.out?`<h3 style="margin-top:28px">Take out</h3><div class="cards"><div class="card out" style="--c:${q.out==='bolt'?R.y:R.r}"><span>${q.out==='bolt'?'Bolt of Courage':'Beckoning Light'}</span><em>1 copy</em></div></div>`:'';
  $('wear').innerHTML=['Head','Chest','Arms','Legs'].map((l,j)=>`<dt>${l}</dt><dd>${h.wear[j]}</dd>`).join('');
- $('mini').innerHTML=knight(h.wear);gear();$('tips').innerHTML=h.tips.map(t=>`<li>${t}</li>`).join('');
+ $('mini').innerHTML=knight(h.wear);gear();notes();$('tips').innerHTML=h.tips.map(t=>`<li>${t}</li>`).join('');
  // sword: draw at the old angle, then turn
  light?.kick();const old=$('sword')?.style.transform;drawMap();const sw=$('sword');if(sw&&old){const to=sw.style.transform;sw.style.transition='none';sw.style.transform=old;sw.getBoundingClientRect();sw.style.transition='';sw.style.transform=to}}
 
@@ -328,7 +359,7 @@ $('mk').onclick=async()=>{const h=M[st.sel],c=await card();png=c;$('di').src=c.t
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('ds').onclick=()=>png.toBlob(async b=>{try{await saver.save({filename:`boltyn-${slug(M[st.sel])}.png`,data:b});$('dn').textContent='Saved.'}catch{$('dn').textContent='Not saved. Right-click the image, or press and hold it, instead.'}},'image/png');
 $('tx').onclick=async()=>{const h=M[st.sel],{q,add,out}=facts(h),b=$('tx');const t=`Boltyn vs ${h.n}${q.same?'':st.go===1?', going first':', going second'} (${q.tot} cards)\nWin rate: ${h.pa}% paper, ${h.on}% online\nIn: ${add.join(', ')}\n${out.length?'Out: '+out[0]+'\n':''}Wear: ${h.wear.join(', ')}\n${h.tips.map(z=>'- '+z).join('\n')}`;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy plan as text',1600)};
-const fromHash=()=>{const i=M.findIndex(h=>'#'+slug(h)===location.hash);if(i>=0&&i!==st.sel){pick(i)}return i>=0};
+const fromHash=()=>{if(route())return false;const i=M.findIndex(h=>'#'+slug(h)===location.hash);if(i>=0&&i!==st.sel){pick(i)}return i>=0};
 const link=()=>{try{location.replace('#'+slug(M[st.sel]))}catch{}};addEventListener('hashchange',fromHash);
 
 // ---- armory: a drawn Boltyn, ten pieces, and what each setup is for
@@ -408,6 +439,191 @@ $('rack').addEventListener('pointermove',e=>{if(!d)return;if(!d.g&&Math.hypot(e.
  if(e.clientY<70)scrollBy({top:-14,behavior:'instant'});else if(e.clientY>innerHeight-50)scrollBy({top:14,behavior:'instant'})}});
 $('rack').addEventListener('pointerup',e=>{if(d?.g&&over(e))wear(d.b.dataset.n);end()});$('rack').addEventListener('pointercancel',end);
 $('rack').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b||dragged){dragged=false;return}st.gear.includes(b.dataset.n)?doff(it(b.dataset.n)[1]):wear(b.dataset.n)})}
+
+// ---- matchup notes: [basis, first/second, [opening], [middle], [closing], [[card, what to do]], [mistakes], [open questions], [[video, link]]]
+const YT='https://www.youtube.com/watch?v=';
+const NOTES={
+Jarl:[2,'One plan for both. The third Roaring Beam stays in either way.',
+ ['Find out which Jarl this is. The aggressive one swings early; the fatigue one blocks, plays auras and lets you run out of cards.','Against the fatigue build, Tunic is better than Soulbond. You choose equipment before you see any cards, so find out what the Jarls near you play.','Keep the equipment on. An Ice card only makes a Frostbite in an empty equipment slot.'],
+ ['Don’t trade cards one for one with the fatigue build. Build soul and wait for a turn that matters.','Under Frostbite, play your least important card first. Any card or ability you use destroys the token.','Fetch Spirit of Eirina with Beacon, not V. In a long game, a Lumina at instant speed is worth more.','Beckoning Light puts attacks back on the deck, which is how you outlast him.'],
+ ['Win with a few big turns: Lumina, V or Celestial Cataclysm. Cataclysm needs three cards in soul.','Lead with Raydn, or keep a resource floating, so Crown of Frozen Thoughts doesn’t stop the turn.'],
+ [['Oaken Old','Fused, it has 9 power and dominate, and a hit costs you two cards from hand. Save Soul Shield for it.'],['Tear Asunder','Gives his next Guardian attack dominate and a two-card discard. Keep a Saving Grace in arsenal.'],['Peaceful Sanctuary','Nobody can create aura tokens until his next action phase, so no Courage and no Ponder. Players rate Exude as essential here, largely because of this card.'],['Crown of Frozen Thoughts','Freezes you until his next turn when it blocks. Raydn is a good bait.']],
+ ['Breaking equipment early and filling your side with Frostbites.','Planning a Suraya turn against a fast build.'],
+ ['Does Snapdragon earn its place, saved for the V turn to get past Crown?','Would a 60-card version do better against the aggressive build?'],
+ [['FourGoAgain on Jarl','PRcoXcrQjiQ'],['Jarl matchup video','0Cl4_GDn7JQ'],['Soul Shield against Jarl','TX9ZEuLKNyk']]],
+Mortimer:[2,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
+ ['Attack from the first turn. The aim is to win by turn 8, before his diseases wear you down.','Block with equipment and spare cards only.'],
+ ['Use the whole hand every turn. Inertia puts your hand and arsenal on the bottom of the deck.','Attack from hand. Frailty takes 1 power from your weapon and from attacks played out of arsenal.','Get go again from Boltyn’s ability after blocks. Frailty Trap only triggers on an attack that already has it.'],
+ ['Start the last turns with Exude. His traps are defense reactions, so its lock shuts them off until a card of 4 or more power blocks it.','Command and Conquer stops defense reactions too, and clears a trap out of arsenal if it hits.'],
+ [['Inertia','If Ponder and Inertia are both waiting, resolve Inertia first. Then you keep the card Ponder draws.'],['Mutually Assured Destruction','Don’t play a reaction into it. The first one gives you a Bloodrot Pox and banishes the top of your deck.'],['Surgical Extraction','Its contract wants blue cards and this list has none, so it never pays him.']],
+ ['Blocking too much and falling behind in the race.','Giving up equipment for nothing in the first turns.'],
+ ['Is the full race better than waiting for one big pivot turn? The older video plays the slower plan.'],
+ [['FourGoAgain on Mortimer (older, slower plan)','-66AqDS_-zA']]],
+Fang:[2,'Go first: 47% against 40% online.',
+ ['Look for Suraya or Beacon in the opening hand. With one of them, build the Suraya turn. Without, race.','Charge and attack at once. The long game belongs to her.'],
+ ['Spend equipment early, and keep the hand for attacks.','Play Exude early in the chain, so her defense reactions and instants stay out of it.','Watch her Fealty tokens. At three, her daggers get cheaper and Hunt’s End switches on.'],
+ ['Kill her before the Fealty turns stack up.','Don’t bet the last turn on Raydn or Lumina while Kabuto is up. V and Blitz get around it.'],
+ [['Kabuto','In 78% of Fang decks. After it blocks, Raydn can’t swing again that turn.'],['Hunt’s End','+4 power on a dagger attack, but only with three Fealty tokens.']],
+ ['Settling into a long, careful game.','Saving equipment for later in a race.'],
+ ['Kabuto on Boltyn instead of Halo’s Grace: it stops every later dagger that turn.','Solforge instead of Versus when you go for the Suraya turn.'],
+ [['FourGoAgain on Fang (older plan)','MCd63PHg5xE'],['November walkthrough','Ml4SoTkMr0I']]],
+Dorinthea:[1,'Little difference: 32% first and 37% second online, on a small sample.',
+ ['Fully block the first Dawnblade swing. If it doesn’t hit, her ability gives no second attack.','Block with equipment or from arsenal when you can.'],
+ ['Keep Dawnblade small. It gains a counter on its second hit in a turn, and loses all counters after a turn without a hit.','Hold Kabuto for a Steelblade Supremacy turn. If you use it on the first swing, Twinning Blade is dead as well.'],
+ ['Play your key cards before you swing Raydn, in case Blunten takes one from your hand.','Test the Suraya turn into V. Her Kabuto stops weapons, not V.'],
+ [['Overpower and Singing Steelblade','Both get much better if a card from hand blocked. Count on them before you block that way.'],['Steelblade Supremacy','+2 power and a card for each hit. This is the turn to stop.'],['Blunten','You discard a card when it blocks a weapon attack.']],
+ ['Letting the first hit through to save a card.','Relying on a Lumina turn while her Kabuto is still up.'],
+ ['How much easier is she since 7 December? Decimator Great Axe and Ripple Away are banned, and most results are older than that.'],[]],
+'Gravy Bones':[2,'Go first. It is an even race, and the first turn matters.',
+ ['Attack Gravy from the start and pick off allies with whatever is spare.','Bait Fearless Confrontation, or keep Snapdragon for it. It lowers an attack’s power, and Boltyn’s go again needs power above base.'],
+ ['Clear Riggermortis, Sawbones and Anka when it costs you one attack. A charged Raydn swing kills any of them.','Lumina and Bolt of Courage also pay off when they hit an ally.','Keep nothing important in arsenal.'],
+ ['Have a plan for Chum before you start the big turn. He has 6 life, and can force every attack onto himself.','Exude can force Chum out early, and stops Quickdodge Flexors.'],
+ [['Chum, Friendly First Mate','Taps and discards a watery grave card at instant speed: you must attack him if you can.'],['Conqueror of the High Seas','Destroys your arsenal on hit, and makes Gold for each card.'],['Oysten, Heart of Gold','Leaves a Gold when he dies. Don’t give Gravy his first one early.'],['Fearless Confrontation','-1 power from hand, at instant speed.']],
+ ['Chasing every ally and forgetting the hero.','Leaving a key card in arsenal.'],
+ ['Would 64 cards with more attacks be better than 60?'],
+ [['Gravy Bones matchup video','JchIctSreyc']]],
+Riptide:[0,'Little difference: 52% first and 49% second.',
+ ['Race. He has 38 life, not 40.','Lead with Exude. Most traps are defense reactions, so the lock turns them off.'],
+ ['Use the least important attack first, to draw a trap out.','Think before you use Boltyn’s ability. It is a reaction, and three of the traps punish that.','Use the whole hand each turn, because of Inertia.'],
+ ['Every trap that triggers also deals 1 damage. Count that in when you’re both low.'],
+ [['Bloodrot, Pendulum and Spike Pit Trap','Trigger if you’ve used a reaction on that link.'],['Buzzsaw, Inertia and Boulder Trap','Trigger on an attack above its base power.'],['Frailty, Collapsing and Tarpit Trap','Trigger on an attack with go again.']],
+ ['Putting everything on one attack: go again, extra power and a reaction all have a trap waiting.'],
+ ['The whole plan is borrowed from Mortimer and hasn’t been tested.'],[]],
+Betsy:[0,'Go first: 57% against 45% online, on a small sample.',
+ ['Race before her Gold and card advantage add up.'],
+ ['Stop Pile Driver now and then. The winner of the wager gets the Gold, so a stopped hit gives it to you.','Add equipment when you block a wagering attack. She can pay 2 for overpower, and then only one action card can block.','Use your arsenal. Many lists play three Command and Conquer.'],
+ ['Open the big turn with Exude, to keep Staunch Response out of it.'],
+ [['Staunch Response','The red one blocks 7, or 10 if she pays four more.'],['Pile Driver','Swings for 6 and wagers a Gold.']],
+ ['Counting on two action cards to block, when overpower only allows one.'],
+ ['The plan is borrowed from Mortimer and hasn’t been tested.','If she turns out to be pure fatigue, do all 14 inventory cards work better, as against Jarl?'],[]],
+Vynnset:[1,'Go first. It matters a lot: 52% against 38% online.',
+ ['Race hard from turn one, before Runechants build up.','Wear Solforge. Arcane Barrier 1 lets you pay 1 to prevent 1 Runechant damage.'],
+ ['Use hand and arsenal before you pass. If you lose life on her turn, the Widespread attacks banish what you kept.','Collect chargers for V while you keep attacking.'],
+ ['One big V turn usually decides this. Tunic helps pay for it.'],
+ [['Widespread Annihilation','Banishes a card from the hand of each hero who lost life that turn.'],['Widespread Destruction','The same, from arsenal.'],['Widespread Ruin','The same, from the top of the deck.']],
+ ['Holding cards for a better turn that she then banishes.'],
+ ['How much life can you spend to set up the V turn?'],
+ [['Vynnset matchup video','V7Yge0fc2Ck']]],
+Aurora:[1,'Go first by default: 48% against 42% online. Second is worth testing.',
+ ['Race. She attacks with many small cards and defends poorly.','Go second only on purpose, to deny her the first full turn. It has won a feature match, but that is one game.'],
+ ['Charge in every turn cycle, also on defence with Saving Grace or equipment. Soulbond then prevents 1 damage that turn.','Leave a margin when you block. Lightning Press comes at instant speed, after you’ve chosen your blocks.'],
+ ['Take the race when it is close. She has little left to block with.'],
+ [['Lightning Press','Up to +3 on an attack that costs 1 or less, at instant speed.'],['Scorpio, Comet Tail','1 arcane damage when it hits. She can only swing it while she has a Lightning attack.']],
+ ['Waiting for a Suraya turn. Take it only if it comes together early.'],
+ ['First or second?','Kabuto instead of Halo’s Grace, to stop further Scorpio swings.'],
+ [['Boltyn against Aurora, Calling: Wakefield','R3WAOAjD4v8&t=11505s']]],
+Boltyn:[2,'Go first. 59% against 41%, the biggest gap of all.',
+ ['Get soul early and keep the lead.','Keep Kabuto on until the turn that matters.'],
+ ['Block with cards that aren’t attacks. The attacker gets +1 when an attack action card blocks.','Keep a Saving Grace for the biggest Raydn swing. It takes 2 power off if you charge.'],
+ ['When Lumina comes, block the first Raydn swing with Kabuto. Every further swing is cancelled.','On your own big turn, expect the same trick. V isn’t a weapon, so Kabuto doesn’t stop it.'],
+ [['Kabuto','Whoever still has it decides when Lumina is safe.'],['Stonewall Gauntlet','Lowers your power so Boltyn’s go again fails. Snapdragon ignores power.']],
+ ['Using Kabuto on an ordinary turn.'],
+ ['Solforge instead of Versus, for quick early soul.','Command and Conquer as the Beacon target in an aggressive mirror.'],[]],
+Levia:[0,'Go first by default.',
+ ['Race at your own pace. This is one of the good matchups.'],
+ ['Keep Saving Grace for one large attack instead of spending it on the first one.'],
+ ['Close with a normal Lumina or V turn. Nothing here calls for a special plan.'],
+ [['6-power cards','They block Exude and break its lock, so it stays in the inventory.'],['Blood debt','She only avoids it in turns where a card with 6 or more power was banished.']],
+ ['Bringing Exude out of habit.'],
+ ['She took first and second at Calling: Wakefield on 12 December. Is she still this good for Boltyn?'],[]],
+Katsu:[0,'Go first by default.',
+ ['Block the first attack of the turn properly. The first hit lets Katsu discard a 0-cost card and fetch a combo card.'],
+ ['If the first one got through, break the chain before the third hit in a row. Mask of Momentum draws a card there.','Charge every turn, so Soulbond prevents 1.'],
+ ['Attack hard on your own turns. Blocking well only buys time.'],
+ [['Mask of Momentum','Draws on the third hit in a row.']],
+ ['Spreading blocks over the whole chain and still letting the first hit through.','Wearing Kabuto. It isn’t rated highly here.'],
+ ['Yellow and blue Bonds of Ancestry came back on 7 December. Does that change the matchup?'],[]],
+Puffin:[0,'Go first. Puffin starts slowly.',
+ ['Race from turn one, while the engine is still being built.'],
+ ['Keep attacking and block little. Puffin defends poorly.'],
+ ['Finish before the second crank each turn starts drawing extra cards.'],
+ [['Gold','Puffin turns it into Golden Cogs, which feed the cranking.']],
+ ['Playing carefully and giving the engine time.'],
+ ['Which attacks are worth blocking at all?'],[]],
+Oscilio:[0,'Go first by default.',
+ ['Race. Blocking does little against arcane damage.','This is the current Oscilio, with 38 life. Advice for the retired version may not fit.'],
+ ['Keep a resource for Solforge’s Arcane Barrier when you can spare it.','Exude can shut off instants for the rest of that link.'],
+ ['Save Snapdragon for the turn where Stonewall Gauntlet would stop go again.'],
+ [['Stonewall Gauntlet','Lowers the power of attacks above base. Snapdragon gets past it.'],['Instants','Oscilio can discard one through the hero ability and play it that turn.']],
+ ['Holding back cards to block with.'],
+ ['How often is Arcane Barrier 1 worth the resource?'],[]],
+Valda:[1,'Go first by default.',
+ ['Don’t draw in an action phase. Valda gets a Seismic Surge for each card.'],
+ ['Suraya’s Ponder draws in the end phase, so it is safe. The Suraya turn is possible if Valda plays slowly.','Count the Surges. With three at the start of a turn, her crush cards get dominate.'],
+ ['Use Soul Shield or Saving Grace on the dominated attack, then win on your own big turn.'],
+ [['Bolt of Courage','Draws on hit if you’ve charged. That gives a Surge.'],['Halo’s Grace and Warband','Both draw when a yellow card is charged with them. Warband is safe as long as you only block with it.']],
+ ['Charging a yellow card for the extra draw out of habit.'],
+ ['Is a card from Bolt ever worth the Surge?'],[]],
+Zyggy:[1,'Go first by default.',
+ ['Race. This is one of the best matchups online.'],
+ ['Block an aura attack with Kabuto. Reality Refractor turns auras into weapons, so the rest can’t attack that turn.'],
+ ['Celestial Cataclysm gives 7 power with go again once you have three cards in soul.'],
+ [['Reality Refractor','Every Illusionist aura is a weapon with 5 power. Each attack costs 2.'],['Fearless Confrontation','Some lists play it. Switch to Snapdragon if you’ve seen it.']],
+ ['Using Kabuto before there are several auras to stop.'],
+ ['Is one Cataclysm better here than a third attack that charges?'],[]],
+Rhinar:[0,'Go first by default.',
+ ['Race, and keep a normal curve of charging and attacking.'],
+ ['Keep a Saving Grace in arsenal. Intimidate takes cards from your hand, not from there.'],
+ ['Close with a normal Lumina or V turn.'],
+ [['Intimidate','Happens when Rhinar discards a card with 6 or more power in the action phase. You lose a card to block with for that turn.'],['6-power cards','They block Exude and break its lock.']],
+ ['Planning a block that needs every card in hand.'],
+ ['Paper says 55% and online 68%. Which one is right?'],[]],
+Kayo:[0,'Go first by default.',
+ ['Race. The results are good, but the paper sample is only 15 matches.'],
+ ['Keep Saving Grace for one large attack.'],
+ ['Close with a normal Lumina or V turn.'],
+ [['6-power cards','They block Exude and break its lock, so it stays in the inventory.']],
+ ['Bringing Exude out of habit.'],
+ ['Which Kayo do you meet, and do the numbers still hold for that version?'],[]],
+Huntsman:[1,'Go first, with the third Roaring Beam. Going second, play the yellow Bolt instead.',
+ ['Attack from the first turn. If he has to block, he can’t spend cards on disruption.'],
+ ['Commit one Lumina at a time, so one answer doesn’t ruin the game.','Use the hand each turn, as against Mortimer.'],
+ ['Finish early. Huntsman can run Boltyn out of cards in a long game, which makes him harder than Mortimer.'],
+ [['Contract cards','Each one lets him look at the top of your deck and put it on the bottom.']],
+ ['Waiting for a Suraya turn. It has worked, but it isn’t the plan.'],
+ ['Does Command and Conquer hit often enough to matter?'],[]],
+Teklovossen:[0,'Go first. You’re racing a clock.',
+ ['Attack from turn one, before the Evos are in place.'],
+ ['Count the equipped Evos. Four is the number to beat.'],
+ ['If four are close, spend everything now instead of setting up.'],
+ [['Teklovossen, the Mechropotent','Attacks for 6 and makes you discard a card.'],['Fearless Confrontation','Some lists play it. Switch to Snapdragon if you’ve seen it.']],
+ ['Building a perfect turn while the Evos come down.'],
+ ['Is the Suraya turn fast enough here?'],[]]
+};
+const BASIS=['Thin notes: card texts and a few tips, so your games count extra here.','Fair notes: some player advice, checked against the card texts.','Solid notes: videos, player advice and card texts.'];
+const REPO='deco-hubs/boltyn',PUB=true,SITE='https://deco-hubs.github.io/boltyn/',nslug=h=>slug(h).slice(3);
+const ul=x=>`<ul class="nl">${x.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+$('nlist').innerHTML=M.map((h,i)=>[h,i]).sort((a,b)=>a[0].bl-b[0].bl).map(([h,i])=>`<button id="nh${i}" data-i="${i}"><span>${h.n}</span><b class="${h.bl<45?'lo':''}">${Math.round(h.bl)}%</b></button>`).join('');
+$('nsel').innerHTML=M.map((h,i)=>`<option value="${i}">${h.n}</option>`).join('');
+function notes(){const h=M[st.sel],n=NOTES[h.n],{add,out,q}=facts(h);M.forEach((_,i)=>pressed('nh'+i,i===st.sel));$('nsel').value=st.sel;
+ $('nt').textContent=h.n==='Boltyn'?'The Boltyn mirror':'Boltyn vs '+h.n;$('nb').textContent=BASIS[n[0]];
+ $('nf').innerHTML=[['Win rate',`${h.pa}% on paper${small(h)?` (only ${h.m} matches)`:''}, ${h.on}% online`],['First or second',n[1]],[q.same?'Bring in':st.go===1?'Bring in, going first':'Bring in, going second',add.join(', ')+(out.length?`. Take out ${out[0]}.`:'')],['Wear',h.wear.join(', ')]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('np').innerHTML=['Opening turns','Middle of the game','Winning turn'].map((t,i)=>`<div><h3>${t}</h3>${ul(n[2+i])}</div>`).join('');
+ $('nw').innerHTML=n[5].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('nm').innerHTML=ul(n[6]);$('nq').innerHTML=ul(n[7]);
+ $('nv').innerHTML=n[8].length?'<h3>Watch</h3><p>'+n[8].map(([t,u])=>`<a href="${YT+u}">${t}</a>`).join('<br>')+'</p>':'';
+ $('xh').textContent=`Played against ${h.n==='Boltyn'?'another Boltyn':h.n}?`;$('xl').href=SITE+'#notes-'+nslug(h);reports()}
+// ---- reports from other players: one GitHub issue each, read back through GitHub's public API
+let R0=null,xst='';
+const TITLE=/^\[([^\]]+)\]\s*(Won|Lost|Tip)?(?:,? going (first|second))?/i;
+async function load(force){if(!PUB||(R0&&!force))return;xst='load';reports();try{const all=[];for(let p=1;p<=5;p++){const r=await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&page=${p}`,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw r.status;const j=await r.json();all.push(...j);if(j.length<100)break}
+ R0=all.filter(x=>!x.pull_request).map(x=>{const m=TITLE.exec(x.title||'');return m&&{h:m[1].toLowerCase(),res:(m[2]||'Tip').toLowerCase(),go:(m[3]||'').toLowerCase(),t:x.body||'',by:x.user?.login||'Someone',at:new Date(x.created_at),c:x.comments|0,n:x.number|0}}).filter(Boolean);xst=''}catch(e){xst=e===403||e===429?'busy':'err'}reports()}
+function reports(){const h=M[st.sel],b=$('xr');b.textContent='';if(!PUB)return;const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const mine=(R0||[]).filter(r=>r.h===h.n.toLowerCase()),W=mine.filter(r=>r.res==='won').length,L=mine.filter(r=>r.res==='lost').length;
+ $('xs').textContent=xst==='load'?'Getting the reports…':xst==='busy'?'GitHub is limiting requests from your network. Try again in an hour, or read the reports on GitHub.':xst?'Couldn’t reach GitHub. Try again, or read the reports there.':!R0?'':mine.length?W+L?`${W} won and ${L} lost in the games reported here.`:'':'No reports yet. Yours would be the first.';
+ for(const r of mine){const a=el('article','rep '+r.res),t=el('p','rt',r.t.length>1200?r.t.slice(0,1200)+'…':r.t),f=el('p','sm soft'),k=el('a','',r.c?`${r.c} ${r.c===1?'reply':'replies'} on GitHub`:'Reply on GitHub');k.href=`https://github.com/${REPO}/issues/${r.n}`;a.append(el('b','',(r.res==='won'?'Won':r.res==='lost'?'Lost':'Tip')+(r.go?', going '+r.go:'')),t);f.append(`${r.by}, ${r.at.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. `,k);a.append(f);b.append(a)}}
+if(PUB){$('xf').hidden=false;$('xo').hidden=true;$('xg').href=`https://github.com/${REPO}/issues`;
+ $('xf').onsubmit=e=>{e.preventDefault();const t=$('xt').value.trim(),r=$('xres').value,g=$('xgo').value;if(!t){$('xe').textContent='Write a line or two first.';$('xt').focus();return}
+  const u=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[${M[st.sel].n}] ${r}${r!=='Tip'&&g?', going '+g:''}`)}&body=${encodeURIComponent(t)}`;window.open(u,'_blank','noopener');$('xe').textContent='GitHub opened in a new tab. Press Create there to post it. It shows up here within a couple of minutes.'};
+ $('xres').onchange=()=>$('xgw').hidden=$('xres').value==='Tip';$('xa').onclick=()=>load(true)}
+// ---- tabs
+function tab(n){const was=document.body.classList.contains('nt');document.body.classList.toggle('nt',n);pressed('t1',!n);pressed('t2',n);if(n)load();if(was!==n)scrollTo({top:0,behavior:'instant'})}
+const route=()=>{const m=/^#notes(?:-(.+))?$/.exec(location.hash);tab(!!m);if(!m)return false;const i=M.findIndex(h=>nslug(h)===m[1]);if(i>=0&&i!==st.sel)pick(i);return true};
+const toNotes=()=>{location.hash='notes-'+nslug(M[st.sel])};
+$('t2').onclick=$('full').onclick=toNotes;$('t1').onclick=()=>{location.hash=slug(M[st.sel]);tab(false);scrollTo({top:0,behavior:'instant'})};
+const choose=i=>{pick(i);try{location.replace('#notes-'+nslug(M[i]))}catch{}};
+$('nlist').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};$('nsel').onchange=e=>choose(+e.target.value);
+$('nplan').onclick=()=>{location.hash=slug(M[st.sel]);tab(false);$('plan').scrollIntoView({behavior:'instant'})};
 
 // ---- turn order
 {const x=v=>(v-20)/60*100;$('dum').innerHTML=M.filter(h=>h.fs).sort((a,b)=>(b.fs[0]-b.fs[1])-(a.fs[0]-a.fs[1])).map(h=>{const[a,b]=h.fs,lo=Math.min(a,b),hi=Math.max(a,b);return`<div class="dum" data-t="${h.n}: ${a}% first, ${b}% second"><b>${h.n==='Boltyn'?'Mirror':h.n}</b><div class="track"><i class="lk" style="--c:var(--ink);left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><i class="dot" style="--c:var(--b);left:${x(a)}%"></i><i class="dot sq" style="--c:var(--i);left:${x(b)}%"></i><span class="lb" style="right:${100-x(lo)}%;margin-right:13px">${lo}</span><span class="lb" style="left:${x(hi)}%;margin-left:13px">${hi}</span></div></div>`}).join('')+'<p class="sm soft" style="text-align:center;padding-left:104px">Win %, dashed line is 50</p>'}
@@ -492,5 +708,5 @@ $('play').onclick=()=>{const d=DK[$('who').selectedIndex],bag=st.cnt.flatMap((c,
  $('day').innerHTML=o+`<div style="--c:var(--yel);--k:#1a1446;animation-delay:${n*140}ms">Final<small>${w}–${n-w}</small></div>`};
 
 const start=d=>{st.gear??=[...M[st.sel].wear.slice(0,3),null];if(d&&d.cnt)st={...st,...d};pick(st.sel);stage(st.step);calc();bq(st.bq);odds();room()};
-window.claude?.hot?.snapshot(()=>st);start({});{const land=()=>{const x=fromHash()?$('plan'):location.hash.length>1&&$(location.hash.slice(1));if(x)x.scrollIntoView({behavior:'instant'})};let moved=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{once:true,passive:true});const again=()=>{if(!moved)land()};land();addEventListener('load',()=>setTimeout(again,60));document.fonts?.ready.then(again)}window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
+window.claude?.hot?.snapshot(()=>st);start({});{const land=()=>{if(route())return;const x=fromHash()?$('plan'):location.hash.length>1&&$(location.hash.slice(1));if(x)x.scrollIntoView({behavior:'instant'})};let moved=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{once:true,passive:true});const again=()=>{if(!moved)land()};land();addEventListener('load',()=>setTimeout(again,60));document.fonts?.ready.then(again)}window.claude?.hot?.ready?.(d=>{if(d&&d.cnt)start(d)});
 }</script></body></html>
